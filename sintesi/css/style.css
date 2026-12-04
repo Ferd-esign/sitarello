@@ -1206,6 +1206,16 @@ button {
   display: none;
 }
 
+.resources-password-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.resources-password-group[hidden] {
+  display: none;
+}
+
 .resources-form-hint {
   font-size: var(--text-sm);
   color: var(--color-text-secondary);

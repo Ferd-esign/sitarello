@@ -553,7 +553,7 @@
       </div>
     </section>
 
-    <!-- Modale protetta per sblocco e aggiunta Risorse -->
+    <!-- Modale protetta unificata: inserimento link + password in un solo passaggio -->
     <div id="resources-modal" class="resources-modal-overlay js-resources-modal" role="dialog" aria-modal="true"
       aria-labelledby="resources-modal-title" hidden>
       <div class="resources-modal-card">
@@ -562,30 +562,25 @@
           <button type="button" class="resources-modal-close js-resources-modal-close" aria-label="Chiudi">✕</button>
         </div>
 
-        <!-- Step 1: Sblocco tramite verifica server-side -->
-        <form class="resources-form js-resources-auth-form" autocomplete="off">
-          <p class="resources-form-hint">Area protetta. Inserisci la password redazionale per sbloccare l'aggiunta di
-            nuovi link esterni.</p>
-          <label class="resources-field-label" for="resources-password-input">Password</label>
-          <input id="resources-password-input" type="password" class="resources-input js-resources-password-input"
-            placeholder="Inserisci password" autocomplete="off" required>
-          <p class="resources-form-feedback js-resources-auth-feedback" role="alert" hidden></p>
-          <div class="resources-form-actions">
-            <button type="submit" class="resources-submit-btn js-resources-auth-submit">Sblocca</button>
-          </div>
-        </form>
+        <form class="resources-form js-resources-unified-form" autocomplete="off">
+          <p class="resources-form-hint">Inserisci il link esterno e la password redazionale: i metadati (titolo,
+            descrizione e anteprima) verranno estratti automaticamente.</p>
 
-        <!-- Step 2: Inserimento URL con auto-fetch metadati -->
-        <form class="resources-form js-resources-add-form" autocomplete="off" hidden>
-          <p class="resources-form-hint">Inserisci l'URL della risorsa: titolo, descrizione e anteprima Open Graph
-            verranno estratti automaticamente.</p>
-          <label class="resources-field-label" for="resources-url-input">URL Risorsa</label>
+          <label class="resources-field-label" for="resources-url-input">Link risorsa</label>
           <input id="resources-url-input" type="url" class="resources-input js-resources-url-input"
             placeholder="https://esempio.org/articolo" inputmode="url" required>
-          <p class="resources-form-feedback js-resources-add-feedback" role="alert" hidden></p>
+
+          <div class="resources-password-group js-resources-password-group">
+            <label class="resources-field-label" for="resources-password-input">Password</label>
+            <input id="resources-password-input" type="password" class="resources-input js-resources-password-input"
+              placeholder="Inserisci password" autocomplete="off" required>
+          </div>
+
+          <p class="resources-form-feedback js-resources-feedback" role="alert" hidden></p>
+
           <div class="resources-form-actions">
-            <button type="submit" class="resources-submit-btn js-resources-add-submit">Recupera e aggiungi</button>
-            <button type="button" class="resources-secondary-btn js-resources-lock-btn">Blocca</button>
+            <button type="submit" class="resources-submit-btn js-resources-submit">Sblocca e aggiungi</button>
+            <button type="button" class="resources-secondary-btn js-resources-lock-btn" hidden>Blocca sessione</button>
           </div>
         </form>
       </div>

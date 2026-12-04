@@ -77,14 +77,16 @@ function clearFailedAuth(ip) {
 }
 
 function verifyPassword(candidate) {
-  if (typeof candidate !== 'string' || candidate.length === 0 || candidate.length > 256) {
+  if (typeof candidate !== 'string') return false;
+  const normalized = candidate.trim();
+  if (normalized.length === 0 || normalized.length > 256) {
     return false;
   }
 
   // Optional plain env override for deployment convenience (compared in constant time via SHA-256)
   if (process.env.SINTESI_RESOURCES_PASSWORD) {
     const expectedDigest = crypto.createHash('sha256').update(process.env.SINTESI_RESOURCES_PASSWORD).digest();
-    const candidateDigest = crypto.createHash('sha256').update(candidate).digest();
+    const candidateDigest = crypto.createHash('sha256').update(normalized).digest();
     return crypto.timingSafeEqual(expectedDigest, candidateDigest);
   }
 
@@ -95,7 +97,7 @@ function verifyPassword(candidate) {
   const expectedBuf = Buffer.from(expectedHex, 'hex');
   if (expectedBuf.length === 0) return false;
 
-  const derivedBuf = crypto.scryptSync(candidate, salt, expectedBuf.length);
+  const derivedBuf = crypto.scryptSync(normalized, salt, expectedBuf.length);
   if (derivedBuf.length !== expectedBuf.length) return false;
   return crypto.timingSafeEqual(derivedBuf, expectedBuf);
 }
@@ -540,11 +542,31 @@ export async function handleResourcesRequest({ method, headers = {}, body = null
     return jsonResponse(200, { authenticated: verifySessionToken(token) });
   }
 
-  // 3. Aggiunta risorsa con estrazione Open Graph lato server
-  if (action === 'add') {
-    const token = extractTokenFromHeaders(headers);
-    if (!verifySessionToken(token)) {
-      return jsonResponse(401, { error: 'Sessione scaduta o non autorizzata. Inserisci nuovamente la password.' });
+  // 3. Flusso unificato: sblocco (password o token) + aggiunta risorsa in un solo passaggio
+  if (action === 'unlock_and_add' || action === 'add') {
+    let sessionToken = extractTokenFromHeaders(headers);
+    let isAuthorized = verifySessionToken(sessionToken);
+    let newSession = null;
+
+    if (!isAuthorized && typeof payload.password === 'string' && payload.password.trim()) {
+      const rate = checkRateLimit(ip);
+      if (!rate.allowed) {
+        return jsonResponse(429, {
+          error: `Troppi tentativi falliti. Riprova tra ${rate.retryAfterSec} secondi.`
+        });
+      }
+      if (!verifyPassword(payload.password)) {
+        recordFailedAuth(ip);
+        return jsonResponse(401, { error: 'Password non corretta.' });
+      }
+      clearFailedAuth(ip);
+      newSession = createSessionToken();
+      sessionToken = newSession.token;
+      isAuthorized = true;
+    }
+
+    if (!isAuthorized) {
+      return jsonResponse(401, { error: 'Password richiesta o sessione scaduta.' });
     }
 
     let safeUrl;
@@ -558,7 +580,11 @@ export async function handleResourcesRequest({ method, headers = {}, body = null
     const normalizedTarget = safeUrl.toString().replace(/\/+$/, '');
     const duplicate = existing.find((item) => item.url.replace(/\/+$/, '') === normalizedTarget);
     if (duplicate) {
-      return jsonResponse(409, { error: 'Questa risorsa è già presente in archivio.', resource: duplicate });
+      return jsonResponse(409, {
+        error: 'Questa risorsa è già presente in archivio.',
+        resource: duplicate,
+        ...(newSession ? { token: newSession.token, expiresAt: newSession.expiresAt } : {})
+      });
     }
 
     const metadata = await fetchExternalMetadata(safeUrl);
@@ -581,7 +607,8 @@ export async function handleResourcesRequest({ method, headers = {}, body = null
 
     return jsonResponse(201, {
       resource: newResource,
-      persisted
+      persisted,
+      ...(newSession ? { token: newSession.token, expiresAt: newSession.expiresAt } : {})
     });
   }
 
