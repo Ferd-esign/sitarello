@@ -4,7 +4,7 @@
   "description": "Portfolio di Ferdinando Virno - Design Sistemico e Comunicazione Visiva",
   "main": "app.js",
   "scripts": {
-    "dev": "python3 -m http.server 3000",
+    "dev": "./scripts/run-node.sh scripts/dev-server.mjs",
     "build": "node scripts/generate-structure.js && node scripts/generate-seo.js",
     "generate": "node scripts/generate-structure.js && node scripts/generate-seo.js",
     "generate-structure": "node scripts/generate-structure.js",

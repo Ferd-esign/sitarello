@@ -461,20 +461,30 @@
     </section>
 
     <!-- =======================================================================
-         SEZIONE ARCHIVIO (EMPTY STATE)
+         SEZIONE ARCHIVIO (FILTRI, ARTICOLI, ZINE & RISORSE)
          ======================================================================= -->
     <section id="articoli" class="section articles-section" aria-labelledby="articoli-heading">
       <div class="container section-container">
         <div>
-          <div class="section-header">
+          <div class="section-header archive-section-header">
             <h2 id="articoli-heading" class="section-label">Archivio</h2>
+            <div class="archive-filters js-archive-filters" role="tablist" aria-label="Filtra contenuti dell'Archivio">
+              <button type="button" class="archive-filter-btn is-active" data-filter="tutte" role="tab"
+                aria-selected="true">Tutte</button>
+              <button type="button" class="archive-filter-btn" data-filter="articoli" role="tab"
+                aria-selected="false">Articoli</button>
+              <button type="button" class="archive-filter-btn" data-filter="zine" role="tab"
+                aria-selected="false">Zine</button>
+              <button type="button" class="archive-filter-btn" data-filter="risorse" role="tab"
+                aria-selected="false">Risorse</button>
+            </div>
           </div>
 
           <!-- Contenitore strutturale e grid per le voci dell'Archivio (ordine cronologico: dal più recente) -->
           <div class="articles-grid js-articles-grid">
             <!-- 2026 — Grafica Militante (In fase di allestimento) -->
             <article class="article-card article-card--featured article-card--upcoming article-card--red"
-              aria-disabled="true">
+              data-category="articoli" aria-disabled="true">
               <div class="article-card-link">
                 <div class="article-thumb article-thumb--logo-red">
                   <img src="./branding sintesi/sintesi logo.png"
@@ -483,7 +493,7 @@
                 </div>
                 <div class="article-body">
                   <div class="article-meta">
-                    <span class="article-category">?????</span>
+                    <span class="article-category">Articoli</span>
                     <span aria-hidden="true">·</span>
                     <time class="article-date" datetime="2026">2026</time>
                   </div>
@@ -497,8 +507,8 @@
               </div>
             </article>
 
-            <!-- 2025 — Intrecci Narrativi a Maratea -->
-            <article class="article-card article-card--featured">
+            <!-- 2025 — Intrecci Narrativi a Maratea (Tesi NLM) -->
+            <article class="article-card article-card--featured" data-category="articoli">
               <a href="./intrecci-narrativi.html" class="article-card-link"
                 aria-label="Leggi Intrecci Narrativi a Maratea — La Nuova Libbaneria Mediterranea">
                 <div class="article-thumb">
@@ -507,7 +517,7 @@
                 </div>
                 <div class="article-body">
                   <div class="article-meta">
-                    <span class="article-category">Ricerca · Editoria</span>
+                    <span class="article-category">Articoli</span>
                     <span aria-hidden="true">·</span>
                     <time class="article-date" datetime="2025">2025</time>
                   </div>
@@ -525,9 +535,61 @@
               </a>
             </article>
           </div>
+
+          <!-- Stato vuoto per categorie senza contenuti -->
+          <div class="archive-empty-state js-empty-state" hidden aria-live="polite">
+            <p class="archive-empty-text">Prossimamente</p>
+          </div>
+
+          <!-- Box quadrato per aggiunta dinamica protetta di risorse (visibile in Risorse) -->
+          <div class="resources-add-wrapper js-resources-add-wrapper" hidden>
+            <button type="button" class="resources-add-box js-resources-add-trigger"
+              aria-label="Aggiungi una nuova risorsa esterna">
+              <span class="resources-add-plus" aria-hidden="true">+</span>
+              <span class="resources-add-label">Aggiungi risorsa</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
+
+    <!-- Modale protetta per sblocco e aggiunta Risorse -->
+    <div id="resources-modal" class="resources-modal-overlay js-resources-modal" role="dialog" aria-modal="true"
+      aria-labelledby="resources-modal-title" hidden>
+      <div class="resources-modal-card">
+        <div class="resources-modal-header">
+          <h3 id="resources-modal-title" class="resources-modal-title">Aggiungi Risorsa</h3>
+          <button type="button" class="resources-modal-close js-resources-modal-close" aria-label="Chiudi">✕</button>
+        </div>
+
+        <!-- Step 1: Sblocco tramite verifica server-side -->
+        <form class="resources-form js-resources-auth-form" autocomplete="off">
+          <p class="resources-form-hint">Area protetta. Inserisci la password redazionale per sbloccare l'aggiunta di
+            nuovi link esterni.</p>
+          <label class="resources-field-label" for="resources-password-input">Password</label>
+          <input id="resources-password-input" type="password" class="resources-input js-resources-password-input"
+            placeholder="Inserisci password" autocomplete="off" required>
+          <p class="resources-form-feedback js-resources-auth-feedback" role="alert" hidden></p>
+          <div class="resources-form-actions">
+            <button type="submit" class="resources-submit-btn js-resources-auth-submit">Sblocca</button>
+          </div>
+        </form>
+
+        <!-- Step 2: Inserimento URL con auto-fetch metadati -->
+        <form class="resources-form js-resources-add-form" autocomplete="off" hidden>
+          <p class="resources-form-hint">Inserisci l'URL della risorsa: titolo, descrizione e anteprima Open Graph
+            verranno estratti automaticamente.</p>
+          <label class="resources-field-label" for="resources-url-input">URL Risorsa</label>
+          <input id="resources-url-input" type="url" class="resources-input js-resources-url-input"
+            placeholder="https://esempio.org/articolo" inputmode="url" required>
+          <p class="resources-form-feedback js-resources-add-feedback" role="alert" hidden></p>
+          <div class="resources-form-actions">
+            <button type="submit" class="resources-submit-btn js-resources-add-submit">Recupera e aggiungi</button>
+            <button type="button" class="resources-secondary-btn js-resources-lock-btn">Blocca</button>
+          </div>
+        </form>
+      </div>
+    </div>
 
     <!-- =======================================================================
          SEZIONE MISSION UNIFICATA (MANIFESTO, ORIGINI & REDAZIONE)

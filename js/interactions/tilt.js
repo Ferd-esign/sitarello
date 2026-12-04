@@ -211,82 +211,114 @@ function startGyroAnimationLoop() {
     gyroState.rafId = requestAnimationFrame(animate);
 }
 
-// Crea e gestisce il banner professionale di richiesta consenso giroscopio su Mobile
+// Crea e gestisce la modale professionale di richiesta consenso giroscopio su Mobile
+let gyroBannerTimeout = null;
+
 function showGyroConsentBanner() {
     if (!isMobileDevice() || !isOnHomepage()) return;
 
-    let banner = document.getElementById('gyro-consent-banner');
-    if (banner) {
-        banner.classList.add('is-visible');
+    const existingOverlay = document.getElementById('gyro-consent-overlay');
+    if (existingOverlay) {
+        existingOverlay.classList.add('is-visible');
         return;
     }
 
-    banner = document.createElement('div');
-    banner.id = 'gyro-consent-banner';
-    banner.className = 'gyro-consent-banner';
-    banner.setAttribute('role', 'dialog');
-    banner.setAttribute('aria-live', 'polite');
-    banner.setAttribute('aria-label', 'Esperienza interattiva — consenso sensore di movimento');
+    if (gyroBannerTimeout) {
+        clearTimeout(gyroBannerTimeout);
+        gyroBannerTimeout = null;
+    }
 
-    banner.innerHTML = `
-        <div class="gyro-consent-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
-                <path d="M12 18h.01"></path>
-                <path d="M2 12c0-2.8 4.5-5 10-5s10 2.2 10 5-4.5 5-10 5-10-2.2-10-5z"></path>
-            </svg>
-        </div>
-        <div class="gyro-consent-content">
-            <span class="gyro-consent-title">Esperienza interattiva</span>
-            <span class="gyro-consent-desc">Consenti l'uso del giroscopio per inclinare le miniature muovendo il dispositivo.</span>
-        </div>
-        <div class="gyro-consent-actions">
-            <button type="button" id="gyro-consent-accept" class="gyro-btn-accept">Consenti</button>
-            <button type="button" id="gyro-consent-dismiss" class="gyro-btn-dismiss" aria-label="Chiudi">✕</button>
-        </div>
-    `;
+    gyroBannerTimeout = setTimeout(() => {
+        gyroBannerTimeout = null;
+        if (!isMobileDevice() || !isOnHomepage() || gyroState.active || gyroState.dismissedThisLoad) return;
+        if (document.getElementById('gyro-consent-overlay')) return;
 
-    document.body.appendChild(banner);
+        const overlay = document.createElement('div');
+        overlay.id = 'gyro-consent-overlay';
+        overlay.className = 'gyro-consent-overlay';
+        overlay.setAttribute('role', 'dialog');
+        overlay.setAttribute('aria-modal', 'true');
+        overlay.setAttribute('aria-live', 'polite');
+        overlay.setAttribute('aria-label', 'Esperienza interattiva — consenso sensore di movimento');
 
-    // Mostra con animazione fluida dal basso al frame successivo
-    requestAnimationFrame(() => {
+        overlay.innerHTML = `
+            <div id="gyro-consent-banner" class="gyro-consent-banner">
+                <div class="gyro-consent-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                        <path d="M12 18h.01"></path>
+                        <path d="M2 12c0-2.8 4.5-5 10-5s10 2.2 10 5-4.5 5-10 5-10-2.2-10-5z"></path>
+                    </svg>
+                </div>
+                <div class="gyro-consent-content">
+                    <span class="gyro-consent-title">Esperienza interattiva</span>
+                    <span class="gyro-consent-desc">Consenti l'uso del giroscopio per inclinare le miniature muovendo il dispositivo.</span>
+                </div>
+                <div class="gyro-consent-actions">
+                    <button type="button" id="gyro-consent-accept" class="gyro-btn-accept">Consenti</button>
+                    <button type="button" id="gyro-consent-dismiss" class="gyro-btn-dismiss" aria-label="Chiudi">✕</button>
+                </div>
+            </div>
+        `;
+
+        document.body.appendChild(overlay);
+
+        // Mostra con animazione fluida dal basso al frame successivo
         requestAnimationFrame(() => {
-            banner.classList.add('is-visible');
+            requestAnimationFrame(() => {
+                overlay.classList.add('is-visible');
+            });
         });
-    });
 
-    const hideBanner = () => {
-        banner.classList.remove('is-visible');
-        setTimeout(() => {
-            if (banner && banner.parentNode) {
-                banner.parentNode.removeChild(banner);
+        const hideModal = () => {
+            overlay.classList.remove('is-visible');
+            setTimeout(() => {
+                if (overlay && overlay.parentNode) {
+                    overlay.parentNode.removeChild(overlay);
+                }
+            }, 480);
+        };
+
+        const acceptBtn = overlay.querySelector('#gyro-consent-accept');
+        const dismissBtn = overlay.querySelector('#gyro-consent-dismiss');
+
+        if (acceptBtn) {
+            acceptBtn.addEventListener('click', async () => {
+                await requestGyroPermissionAndStart();
+                hideModal();
+            });
+        }
+
+        if (dismissBtn) {
+            dismissBtn.addEventListener('click', () => {
+                gyroState.dismissedThisLoad = true;
+                hideModal();
+            });
+        }
+
+        overlay.addEventListener('click', (event) => {
+            if (event.target === overlay) {
+                gyroState.dismissedThisLoad = true;
+                hideModal();
             }
-        }, 480);
-    };
-
-    const acceptBtn = banner.querySelector('#gyro-consent-accept');
-    const dismissBtn = banner.querySelector('#gyro-consent-dismiss');
-
-    if (acceptBtn) {
-        acceptBtn.addEventListener('click', async () => {
-            await requestGyroPermissionAndStart();
-            hideBanner();
         });
-    }
-
-    if (dismissBtn) {
-        dismissBtn.addEventListener('click', () => {
-            gyroState.dismissedThisLoad = true;
-            hideBanner();
-        });
-    }
+    }, 1000);
 }
 
 export function hideGyroConsentBannerIfNotHome() {
     if (!isOnHomepage()) {
-        const banner = document.getElementById('gyro-consent-banner');
-        if (banner) {
-            banner.classList.remove('is-visible');
+        if (gyroBannerTimeout) {
+            clearTimeout(gyroBannerTimeout);
+            gyroBannerTimeout = null;
+        }
+        const overlay = document.getElementById('gyro-consent-overlay');
+        if (overlay) {
+            overlay.classList.remove('is-visible');
+            setTimeout(() => {
+                if (overlay && overlay.parentNode) {
+                    overlay.parentNode.removeChild(overlay);
+                }
+            }, 480);
         }
     }
 }

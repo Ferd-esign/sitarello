@@ -14,6 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initArticleCardsScrollTilt();
   initTiltedCallouts();
   initLogoFallback();
+  initArchiveFiltersAndResources();
   initArticlesEngineStub();
 });
 
@@ -539,7 +540,454 @@ function initLogoFallback() {
 }
 
 /**
- * 5. Predisposizione Modulare per il Motore Articoli (Filtri & API future)
+ * 5. Archivio: Filtri (Tutte, Articoli, Zine, Risorse), Stato vuoto "Prossimamente"
+ *    e Sezione Risorse con aggiunta dinamica protetta server-side & auto-fetch Open Graph
+ */
+function initArchiveFiltersAndResources() {
+  const filtersContainer = document.querySelector('.js-archive-filters');
+  const grid = document.querySelector('.js-articles-grid');
+  const emptyState = document.querySelector('.js-empty-state');
+  const addWrapper = document.querySelector('.js-resources-add-wrapper');
+  const addTrigger = document.querySelector('.js-resources-add-trigger');
+
+  if (!filtersContainer || !grid) return;
+
+  const filterButtons = Array.from(filtersContainer.querySelectorAll('.archive-filter-btn'));
+  const modal = document.querySelector('.js-resources-modal');
+  const modalCloseBtn = modal ? modal.querySelector('.js-resources-modal-close') : null;
+  const authForm = modal ? modal.querySelector('.js-resources-auth-form') : null;
+  const passwordInput = modal ? modal.querySelector('.js-resources-password-input') : null;
+  const authFeedback = modal ? modal.querySelector('.js-resources-auth-feedback') : null;
+  const authSubmitBtn = modal ? modal.querySelector('.js-resources-auth-submit') : null;
+  const addForm = modal ? modal.querySelector('.js-resources-add-form') : null;
+  const urlInput = modal ? modal.querySelector('.js-resources-url-input') : null;
+  const addFeedback = modal ? modal.querySelector('.js-resources-add-feedback') : null;
+  const addSubmitBtn = modal ? modal.querySelector('.js-resources-add-submit') : null;
+  const lockBtn = modal ? modal.querySelector('.js-resources-lock-btn') : null;
+
+  const API_ENDPOINT = '/api/sintesi/resources';
+  const TOKEN_STORAGE_KEY = 'sintesi_resources_token';
+  let activeFilter = 'tutte';
+
+  const getToken = () => {
+    try {
+      return sessionStorage.getItem(TOKEN_STORAGE_KEY) || '';
+    } catch {
+      return '';
+    }
+  };
+
+  const setToken = (token) => {
+    try {
+      if (token) {
+        sessionStorage.setItem(TOKEN_STORAGE_KEY, token);
+      } else {
+        sessionStorage.removeItem(TOKEN_STORAGE_KEY);
+      }
+    } catch {
+      // ignore storage errors
+    }
+  };
+
+  const isSafeHttpUrl = (raw) => {
+    if (typeof raw !== 'string' || !raw.trim()) return false;
+    try {
+      const parsed = new URL(raw);
+      return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+    } catch {
+      return false;
+    }
+  };
+
+  const setFeedback = (el, message, type = '') => {
+    if (!el) return;
+    if (!message) {
+      el.textContent = '';
+      el.hidden = true;
+      el.classList.remove('is-error', 'is-success');
+      return;
+    }
+    el.textContent = message;
+    el.hidden = false;
+    el.classList.toggle('is-error', type === 'error');
+    el.classList.toggle('is-success', type === 'success');
+  };
+
+  const applyFilter = (nextFilter = activeFilter) => {
+    activeFilter = nextFilter;
+
+    filterButtons.forEach((btn) => {
+      const isMatch = btn.dataset.filter === activeFilter;
+      btn.classList.toggle('is-active', isMatch);
+      btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+    });
+
+    const cards = Array.from(grid.querySelectorAll('.article-card'));
+    let visibleCount = 0;
+
+    cards.forEach((card) => {
+      const category = (card.dataset.category || 'articoli').toLowerCase();
+      const shouldShow = activeFilter === 'tutte' || category === activeFilter;
+      card.classList.toggle('is-hidden', !shouldShow);
+      if (shouldShow) visibleCount += 1;
+    });
+
+    if (emptyState) {
+      emptyState.hidden = visibleCount > 0;
+    }
+
+    if (addWrapper) {
+      addWrapper.hidden = activeFilter !== 'risorse';
+    }
+  };
+
+  const createPlaceholderThumb = (siteName) => {
+    const thumb = document.createElement('div');
+    thumb.className = 'article-thumb article-thumb--placeholder';
+    const hostSpan = document.createElement('span');
+    hostSpan.className = 'resource-thumb-host';
+    hostSpan.textContent = siteName;
+    thumb.appendChild(hostSpan);
+    return thumb;
+  };
+
+  const createResourceCardElement = (resource) => {
+    if (!resource || !isSafeHttpUrl(resource.url)) return null;
+
+    const host = resource.siteName || new URL(resource.url).hostname.replace(/^www\./, '');
+    const year = resource.createdAt && !Number.isNaN(Date.parse(resource.createdAt))
+      ? String(new Date(resource.createdAt).getFullYear())
+      : String(new Date().getFullYear());
+
+    const article = document.createElement('article');
+    article.className = 'article-card article-card--resource';
+    article.dataset.category = 'risorse';
+    if (resource.id) article.dataset.resourceId = String(resource.id);
+
+    const link = document.createElement('a');
+    link.className = 'article-card-link';
+    link.href = resource.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.setAttribute('aria-label', `Apri risorsa esterna: ${resource.title || host}`);
+
+    if (isSafeHttpUrl(resource.image)) {
+      const thumb = document.createElement('div');
+      thumb.className = 'article-thumb';
+      const img = document.createElement('img');
+      img.src = resource.image;
+      img.alt = resource.title || host;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.referrerPolicy = 'no-referrer';
+      img.addEventListener('error', () => {
+        const fallback = createPlaceholderThumb(host);
+        if (thumb.parentNode) {
+          thumb.parentNode.replaceChild(fallback, thumb);
+        }
+      });
+      thumb.appendChild(img);
+      link.appendChild(thumb);
+    } else {
+      link.appendChild(createPlaceholderThumb(host));
+    }
+
+    const body = document.createElement('div');
+    body.className = 'article-body';
+
+    const meta = document.createElement('div');
+    meta.className = 'article-meta';
+
+    const catSpan = document.createElement('span');
+    catSpan.className = 'article-category';
+    catSpan.textContent = 'Risorse';
+
+    const dotSpan = document.createElement('span');
+    dotSpan.setAttribute('aria-hidden', 'true');
+    dotSpan.textContent = '·';
+
+    const timeEl = document.createElement('time');
+    timeEl.className = 'article-date';
+    timeEl.setAttribute('datetime', year);
+    timeEl.textContent = year;
+
+    meta.appendChild(catSpan);
+    meta.appendChild(dotSpan);
+    meta.appendChild(timeEl);
+
+    const titleEl = document.createElement('h3');
+    titleEl.className = 'article-title';
+    titleEl.textContent = resource.title || host;
+
+    const hostEl = document.createElement('p');
+    hostEl.className = 'resource-card-host';
+    hostEl.textContent = host;
+
+    body.appendChild(meta);
+    body.appendChild(titleEl);
+    body.appendChild(hostEl);
+
+    if (resource.description) {
+      const excerptEl = document.createElement('p');
+      excerptEl.className = 'article-excerpt';
+      excerptEl.textContent = resource.description;
+      body.appendChild(excerptEl);
+    }
+
+    const readMore = document.createElement('span');
+    readMore.className = 'article-read-more';
+    readMore.textContent = 'Apri risorsa ';
+    const arrow = document.createElement('span');
+    arrow.className = 'article-read-arrow';
+    arrow.setAttribute('aria-hidden', 'true');
+    arrow.textContent = '↗';
+    readMore.appendChild(arrow);
+
+    body.appendChild(readMore);
+    link.appendChild(body);
+    article.appendChild(link);
+
+    return article;
+  };
+
+  const insertResourceCard = (resource, prepend = false) => {
+    if (!resource || !resource.url) return;
+    if (resource.id && grid.querySelector(`[data-resource-id="${CSS.escape(String(resource.id))}"]`)) {
+      return;
+    }
+    const card = createResourceCardElement(resource);
+    if (!card) return;
+    if (prepend && grid.firstChild) {
+      grid.insertBefore(card, grid.firstChild);
+    } else {
+      grid.appendChild(card);
+    }
+  };
+
+  const loadResources = async () => {
+    try {
+      const res = await fetch(API_ENDPOINT, { headers: { Accept: 'application/json' } });
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data.resources)) {
+          data.resources.forEach((item) => insertResourceCard(item, false));
+          applyFilter();
+          return;
+        }
+      }
+    } catch {
+      // Fallback statico in sola lettura
+    }
+
+    try {
+      const staticRes = await fetch('./data/resources.json', { headers: { Accept: 'application/json' } });
+      if (staticRes.ok) {
+        const list = await staticRes.json();
+        if (Array.isArray(list)) {
+          list.forEach((item) => insertResourceCard(item, false));
+          applyFilter();
+        }
+      }
+    } catch {
+      // Nessuna risorsa iniziale disponibile
+    }
+  };
+
+  const showAuthStep = () => {
+    if (authForm) authForm.hidden = false;
+    if (addForm) addForm.hidden = true;
+    setFeedback(addFeedback, '');
+    if (passwordInput) {
+      passwordInput.value = '';
+      setTimeout(() => passwordInput.focus(), 40);
+    }
+  };
+
+  const showAddStep = () => {
+    if (authForm) authForm.hidden = true;
+    if (addForm) addForm.hidden = false;
+    setFeedback(authFeedback, '');
+    if (urlInput) {
+      setTimeout(() => urlInput.focus(), 40);
+    }
+  };
+
+  const openModal = async () => {
+    if (!modal) return;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    setFeedback(authFeedback, '');
+    setFeedback(addFeedback, '');
+
+    const token = getToken();
+    if (token) {
+      try {
+        const res = await fetch(API_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Sintesi-Token': token
+          },
+          body: JSON.stringify({ action: 'verify' })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.authenticated) {
+          showAddStep();
+          return;
+        }
+      } catch {
+        // Fallback a richiesta password
+      }
+      setToken('');
+    }
+    showAuthStep();
+  };
+
+  const closeModal = () => {
+    if (!modal) return;
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if (passwordInput) passwordInput.value = '';
+  };
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter || 'tutte';
+      applyFilter(filter);
+    });
+  });
+
+  if (addTrigger) {
+    addTrigger.addEventListener('click', openModal);
+  }
+
+  if (modalCloseBtn) {
+    modalCloseBtn.addEventListener('click', closeModal);
+  }
+
+  if (modal) {
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) closeModal();
+    });
+  }
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && modal && !modal.hidden) {
+      closeModal();
+    }
+  });
+
+  if (lockBtn) {
+    lockBtn.addEventListener('click', () => {
+      setToken('');
+      showAuthStep();
+    });
+  }
+
+  if (authForm) {
+    authForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!passwordInput || !authSubmitBtn) return;
+
+      const password = passwordInput.value;
+      passwordInput.value = '';
+      if (!password) {
+        setFeedback(authFeedback, 'Inserisci la password.', 'error');
+        return;
+      }
+
+      authSubmitBtn.disabled = true;
+      setFeedback(authFeedback, 'Verifica in corso…');
+
+      try {
+        const res = await fetch(API_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'auth', password })
+        });
+        const data = await res.json().catch(() => ({}));
+
+        if (!res.ok || !data.authenticated || !data.token) {
+          setFeedback(authFeedback, data.error || 'Password non corretta.', 'error');
+          return;
+        }
+
+        setToken(data.token);
+        showAddStep();
+      } catch {
+        setFeedback(
+          authFeedback,
+          'Servizio di verifica non raggiungibile. Avvia il server applicativo o la serverless function.',
+          'error'
+        );
+      } finally {
+        authSubmitBtn.disabled = false;
+      }
+    });
+  }
+
+  if (addForm) {
+    addForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!urlInput || !addSubmitBtn) return;
+
+      const rawUrl = urlInput.value.trim();
+      if (!isSafeHttpUrl(rawUrl)) {
+        setFeedback(addFeedback, 'Inserisci un URL valido che inizi con http:// o https://.', 'error');
+        return;
+      }
+
+      const token = getToken();
+      if (!token) {
+        showAuthStep();
+        setFeedback(authFeedback, 'Sessione scaduta. Inserisci nuovamente la password.', 'error');
+        return;
+      }
+
+      addSubmitBtn.disabled = true;
+      setFeedback(addFeedback, 'Estrazione metadati Open Graph in corso…');
+
+      try {
+        const res = await fetch(API_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Sintesi-Token': token
+          },
+          body: JSON.stringify({ action: 'add', url: rawUrl })
+        });
+        const data = await res.json().catch(() => ({}));
+
+        if (res.status === 401) {
+          setToken('');
+          showAuthStep();
+          setFeedback(authFeedback, data.error || 'Sessione scaduta. Inserisci nuovamente la password.', 'error');
+          return;
+        }
+
+        if (!res.ok || !data.resource) {
+          setFeedback(addFeedback, data.error || 'Impossibile aggiungere la risorsa.', 'error');
+          return;
+        }
+
+        insertResourceCard(data.resource, true);
+        urlInput.value = '';
+        applyFilter('risorse');
+        closeModal();
+      } catch {
+        setFeedback(addFeedback, 'Errore di rete durante il recupero dei metadati.', 'error');
+      } finally {
+        addSubmitBtn.disabled = false;
+      }
+    });
+  }
+
+  applyFilter('tutte');
+  loadResources();
+}
+
+/**
+ * 6. Predisposizione Modulare per il Motore Articoli (Filtri & API future)
  */
 function initArticlesEngineStub() {
   // Namespace predisposto per future implementazioni editoriali
