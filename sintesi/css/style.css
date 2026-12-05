@@ -1087,6 +1087,10 @@ button {
   justify-content: flex-start;
 }
 
+.resources-add-wrapper[hidden] {
+  display: none !important;
+}
+
 .resources-add-box {
   width: 168px;
   height: 168px;

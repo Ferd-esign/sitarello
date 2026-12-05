@@ -100,8 +100,13 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // Blocca accesso diretto a server/ e netlify/ via HTTP statico
-  if (urlPath.startsWith('/server/') || urlPath.startsWith('/netlify/') || urlPath.startsWith('/api/')) {
+  // Blocca accesso diretto a server/, functions/, netlify/ e api/ via HTTP statico
+  if (
+    urlPath.startsWith('/server/') ||
+    urlPath.startsWith('/functions/') ||
+    urlPath.startsWith('/netlify/') ||
+    urlPath.startsWith('/api/')
+  ) {
     res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Forbidden');
     return;

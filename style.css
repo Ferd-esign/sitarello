@@ -113,46 +113,53 @@ nav a.active:hover {
 .nav-link-sintesi {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
-    padding: 5px 13px !important;
-    border: 1px solid rgba(50, 115, 191, 0.28);
-    border-radius: 999px;
-    background-color: rgba(50, 115, 191, 0.04);
+    padding: 6px 14px !important;
+    border: 1px solid #009eb8;
+    border-radius: 0;
+    background-color: #009eb8;
+    color: #ffffff !important;
+    font-weight: 600;
+    transform: rotate(-2.5deg);
+    box-shadow: 0 4px 14px rgba(0, 158, 184, 0.22);
     box-sizing: border-box;
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-nav a.nav-link-sintesi:hover {
-    border-color: var(--gold);
-    background-color: rgba(255, 196, 0, 0.08);
-    color: var(--gold);
+nav a.nav-link-sintesi:hover,
+nav a.nav-link-sintesi:active {
+    border-color: #008197;
+    background-color: #008197;
+    color: #ffffff !important;
+    transform: rotate(0deg);
 }
 
 nav a.nav-link-sintesi.active {
-    border-color: var(--gold);
-    color: var(--gold);
-    font-weight: 900;
+    border-color: #008197;
+    background-color: #008197;
+    color: #ffffff !important;
+    font-weight: 700;
 }
 
 .nav-badge {
     display: inline-flex;
     align-items: center;
     font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
+    font-weight: 800;
+    letter-spacing: 0.07em;
     text-transform: uppercase;
     padding: 2px 7px;
-    border-radius: 999px;
-    background-color: rgba(50, 115, 191, 0.12);
-    color: var(--blue);
+    border-radius: 0;
+    background-color: var(--gold);
+    color: #005868;
     line-height: 1.2;
-    transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+    transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 nav a.nav-link-sintesi:hover .nav-badge {
-    background-color: var(--gold);
-    color: var(--black);
-    transform: translateY(-1px);
+    background-color: #ffffff;
+    color: #009eb8;
 }
 
 /* MAIN CONTENT */
