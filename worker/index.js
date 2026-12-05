@@ -1,8 +1,9 @@
 /**
- * Cloudflare Pages Function — Endpoint protetto Risorse Sintesi
- * Route automatica: /api/sintesi/resources
+ * Cloudflare Worker — Sito Ferd + Sintesi (Static Assets + API Risorse protetta)
+ * Route API gestita: /api/sintesi/resources
  *
- * Binding opzionali / consigliati su Cloudflare Pages:
+ * Binding opzionali / consigliati su Cloudflare Worker `sitarello`:
+ * - Assets:       ASSETS (configurato in wrangler.jsonc)
  * - KV Namespace: SINTESI_RESOURCES_KV (per salvare le risorse in modo persistente e condiviso)
  * - Secret/Env:   SINTESI_RESOURCES_PASSWORD (opzionale: sovrascrive la password redazionale di default)
  * - Secret/Env:   SINTESI_SESSION_SECRET (opzionale: chiave HMAC per i token di sessione)
@@ -507,8 +508,7 @@ async function readResources(request, env) {
           return parsed.map(sanitizeResourceRecord).filter(Boolean);
         }
       }
-      const seeded = await readStaticSeedResources(request, env);
-      return seeded;
+      return await readStaticSeedResources(request, env);
     } catch {
       // Fallback a memoria/statico se KV ha un errore temporaneo
     }
@@ -536,8 +536,7 @@ async function saveResources(list, env) {
   return false;
 }
 
-export async function onRequest(context) {
-  const { request, env } = context;
+async function handleResourcesRequest(request, env) {
   const method = String(request.method || 'GET').toUpperCase();
 
   if (method === 'GET') {
@@ -670,3 +669,16 @@ export async function onRequest(context) {
 
   return jsonResponse(400, { error: 'Azione non supportata.' });
 }
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname === '/api/sintesi/resources') {
+      return handleResourcesRequest(request, env);
+    }
+    if (env && env.ASSETS) {
+      return env.ASSETS.fetch(request);
+    }
+    return new Response('Not Found', { status: 404 });
+  }
+};

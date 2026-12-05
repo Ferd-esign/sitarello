@@ -100,10 +100,10 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // Blocca accesso diretto a server/, functions/, netlify/ e api/ via HTTP statico
+  // Blocca accesso diretto a server/, worker/, netlify/ e api/ via HTTP statico
   if (
     urlPath.startsWith('/server/') ||
-    urlPath.startsWith('/functions/') ||
+    urlPath.startsWith('/worker/') ||
     urlPath.startsWith('/netlify/') ||
     urlPath.startsWith('/api/')
   ) {

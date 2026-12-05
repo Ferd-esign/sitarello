@@ -1,0 +1,15 @@
+.git/
+.DS_Store
+**/.DS_Store
+worker/
+server/
+scripts/
+netlify/
+api/
+node_modules/
+wrangler.jsonc
+wrangler.toml
+netlify.toml
+package.json
+package-lock.json
+GUIDA-UTILIZZO-SKILLS.md

@@ -1,0 +1,21 @@
+{
+  "name": "sitarello",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  }
+  // Dopo aver creato il KV Namespace `sintesi-resources` su Cloudflare,
+  // decommenta e inserisci il tuo Namespace ID qui sotto:
+  // ,"kv_namespaces": [
+  //   {
+  //     "binding": "SINTESI_RESOURCES_KV",
+  //     "id": "INSERISCI_QUI_IL_TUO_KV_NAMESPACE_ID"
+  //   }
+  // ]
+}
