@@ -20,8 +20,8 @@
     --black: #000000;
     --blue: #3273bf;
     --gold: #ffc400;
-    --gold-text: #8c6b00; /* WCAG AA 4.98:1 su sfondo bianco */
-    --bg-color: #ffffff;
+    --gold-text: #8c6b00; /* WCAG AA 4.57:1 su #F5F5F7 */
+    --bg-color: #F5F5F7;
 }
 
 * {
@@ -56,7 +56,7 @@ body {
     left: 0;
     width: 100%;
     height: 60px;
-    background-color: rgba(255, 255, 255, 0.95);
+    background-color: rgba(245, 245, 247, 0.95);
     backdrop-filter: blur(10px);
     display: flex;
     justify-content: space-between;
@@ -115,15 +115,16 @@ nav a.active:hover {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    padding: 6px 14px !important;
+    gap: 6px;
+    padding: 4px 10px !important;
+    font-size: 12px;
     border: 1px solid #007d92;
     border-radius: 0;
     background-color: #007d92;
     color: #ffffff !important;
     font-weight: 600;
     transform: rotate(-2.5deg);
-    box-shadow: 0 4px 14px rgba(0, 158, 184, 0.22);
+    box-shadow: none;
     box-sizing: border-box;
     transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -146,11 +147,11 @@ nav a.nav-link-sintesi.active {
 .nav-badge {
     display: inline-flex;
     align-items: center;
-    font-size: 9px;
+    font-size: 8px;
     font-weight: 800;
-    letter-spacing: 0.07em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    padding: 2px 7px;
+    padding: 1.5px 5px;
     border-radius: 0;
     background-color: var(--gold);
     color: #005868;
@@ -160,7 +161,7 @@ nav a.nav-link-sintesi.active {
 
 nav a.nav-link-sintesi:hover .nav-badge {
     background-color: #ffffff;
-    color: #009eb8;
+    color: #007d92;
 }
 
 /* MAIN CONTENT */
@@ -1382,12 +1383,6 @@ body:has(.hero) .project-grid {
 
 .archivio-card:hover {
     transform: translateY(-4px);
-}
-
-.archivio-card:focus-visible {
-    outline: 2px solid var(--gold);
-    outline-offset: 4px;
-    border-radius: 4px;
 }
 
 /* Cover immagine/video */

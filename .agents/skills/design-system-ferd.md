@@ -15,12 +15,12 @@ description: >-
 :root {
   --black: #000000;      /* Primary text, borders, structural ink */
   --blue: #3273bf;       /* Primary brand link/nav accent (4.84:1 on #fff) */
-  --gold: #ffc400;       /* Brand highlight fill/badge/focus border only */
-  --gold-text: #8c6b00;  /* Accessible gold for text on white (4.98:1 on #fff) */
-  --bg-color: #ffffff;   /* Canvas background */
+  --gold: #ffc400;       /* Brand highlight fill/badge only (no gold outlines) */
+  --gold-text: #8c6b00;  /* Accessible gold for text on #F5F5F7 (4.57:1) */
+  --bg-color: #F5F5F7;   /* Canvas background */
 }
 ```
-- Cross-site Sintesi CTA pill in header: `#007d92` fill (hover `#008197`), `#ffffff` text, `--gold` badge with `#005868` text.
+- Cross-site Sintesi CTA pill in header: `#007d92` fill (hover `#008197`), `#ffffff` text, `--gold` badge with `#005868` text, compact desktop sizing (`12px`, `padding: 4px 10px`, `box-shadow: none`).
 
 ## 2. Typography
 - **Font Family**: `'DM Sans', sans-serif` (local Variable Font `DM_Sans/DMSans-VariableFont_opsz,wght.ttf`, weights `100 900`, normal + italic, `font-display: swap`).

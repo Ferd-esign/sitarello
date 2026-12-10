@@ -13,10 +13,10 @@ Apply these rules on **every** HTML, CSS, and JS change across both properties.
 ## 1. Color Contrast Thresholds (WCAG 1.4.3 & 1.4.11)
 - **Normal text (< 18pt / < 14pt bold)**: minimum **4.5:1** contrast ratio.
 - **Large text (≥ 18pt or ≥ 14pt bold) & UI borders/icons**: minimum **3.0:1** contrast ratio.
-- **Ferd approved text tokens on `#ffffff`**:
-  - `--black` (`#000000`): 21:1
-  - `--blue` (`#3273bf`): 4.84:1
-  - `--gold-text` (`#8c6b00`): 4.98:1 — **DO NOT** use `--gold` (`#ffc400`, 1.60:1) for text on white; use `--gold` only for fills/borders/badges (with `#005868` text = 5.07:1).
+- **Ferd approved text tokens on `#F5F5F7`**:
+  - `--black` (`#000000`): 19.29:1
+  - `--blue` (`#3273bf`): 4.44:1 (brand accent)
+  - `--gold-text` (`#8c6b00`): 4.57:1 — **DO NOT** use `--gold` (`#ffc400`) for text or outlines; use `--gold` only for fills/badges (with `#005868` text = 5.07:1).
 - **Sintesi approved text tokens on `#ffffff` / `#F9F9F9` / `#F4F4F4`**:
   - `--color-text` (`#111111`): 18.9:1
   - `--color-text-secondary` (`#4A4A4A`): 8.86:1
