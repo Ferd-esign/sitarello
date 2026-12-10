@@ -1,4 +1,4 @@
-import { state, getProjectMedia, getCoverMedia } from '../state.js';
+import { state, getProjectMedia, getCoverMedia, assetPath } from '../state.js';
 import { initScrollReveal } from '../interactions/reveal.js';
 import { initTiltEffect } from '../interactions/tilt.js';
 import { setActiveNav, scrollToTop } from '../router.js';
@@ -68,7 +68,7 @@ export function renderEsplora() {
 
     html += `
         </div>
-        <img src="Personal Branding/logotipo-ferd.png" alt="Ferdinando Virno" class="hero-logo" onerror="this.style.display='none';">
+        <img src="${assetPath('Personal Branding/logotipo-ferd.png')}" alt="Ferdinando Virno" class="hero-logo" onerror="this.style.display='none';">
     `;
     appContent.innerHTML = html;
     scrollToTop();

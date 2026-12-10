@@ -2,7 +2,7 @@
   "name": "portfolio-ferdinando-virno",
   "version": "1.0.0",
   "description": "Portfolio di Ferdinando Virno - Design Sistemico e Comunicazione Visiva",
-  "main": "app.js",
+  "main": "ferd/js/main.js",
   "scripts": {
     "dev": "./scripts/run-node.sh scripts/dev-server.mjs",
     "build": "node scripts/generate-structure.js && node scripts/generate-seo.js",

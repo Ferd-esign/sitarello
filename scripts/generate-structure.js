@@ -97,9 +97,10 @@ function syncPlaygroundData(playgroundStructure, playgroundDataFile) {
 function buildStructure() {
     console.log("⚡ Scansione in corso per la generazione automatica delle strutture media...");
 
-    const progettiDir = path.join(__dirname, '..', 'Progetti');
-    const playgroundDir = path.join(__dirname, '..', 'Playground');
-    const manifestiDir = path.join(__dirname, '..', 'Manifesti');
+    const ferdDir = path.join(__dirname, '..', 'ferd');
+    const progettiDir = path.join(ferdDir, 'Progetti');
+    const playgroundDir = path.join(ferdDir, 'Playground');
+    const manifestiDir = path.join(ferdDir, 'Manifesti');
 
     const progettiOutputFile = path.join(progettiDir, 'portfolio-struttura.json');
     const playgroundOutputFile = path.join(playgroundDir, 'struttura-playground.json');
@@ -130,10 +131,11 @@ function buildStructure() {
 function watchMode() {
     buildStructure();
 
+    const ferdDir = path.join(__dirname, '..', 'ferd');
     const watchDirs = [
-        path.join(__dirname, '..', 'Progetti'),
-        path.join(__dirname, '..', 'Playground'),
-        path.join(__dirname, '..', 'Manifesti')
+        path.join(ferdDir, 'Progetti'),
+        path.join(ferdDir, 'Playground'),
+        path.join(ferdDir, 'Manifesti')
     ];
     console.log(`\n👀 [WATCH MODE] In ascolto su modifiche nelle cartelle dei progetti...`);
 

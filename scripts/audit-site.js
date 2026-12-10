@@ -79,9 +79,10 @@ console.log('━━━━━━━━━━━━━━━━━━━━━━�
 console.log('   AUDIT SALUTE E PERFORMANCE MEDIA PORTFOLIO');
 console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n');
 
-scanDir(path.join(ROOT_DIR, 'Progetti'));
-scanDir(path.join(ROOT_DIR, 'Playground'));
-scanDir(path.join(ROOT_DIR, 'Personal Branding'));
+const FERD_DIR = path.join(ROOT_DIR, 'ferd');
+scanDir(path.join(FERD_DIR, 'Progetti'));
+scanDir(path.join(FERD_DIR, 'Playground'));
+scanDir(path.join(FERD_DIR, 'Personal Branding'));
 
 console.log(`📦 Peso complessivo media: \x1b[1m${formatSize(stats.totalSizeBytes)}\x1b[0m su ${stats.totalFiles} file analizzati.`);
 console.log(`🖼️  Immagini: ${stats.images.total} (WebP: \x1b[32m${stats.images.webp}\x1b[0m, Standard/PNG/JPG: \x1b[33m${stats.images.legacy}\x1b[0m)`);

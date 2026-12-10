@@ -1,4 +1,5 @@
 import { setActiveNav, scrollToTop } from '../router.js';
+import { assetPath } from '../state.js';
 
 export function renderAbout() {
     setActiveNav('about');
@@ -20,12 +21,12 @@ export function renderAbout() {
             <!-- Main Content Row: CV + Image + Bio Details -->
             <section class="about-content-row">
                 <div class="about-cv-link">
-                    <h2><a href="Personal Branding/VIRNO-FERDINANDO_CV_2026.pdf" target="_blank" rel="noopener noreferrer" class="cv-link">CV ↗</a></h2>
+                    <h2><a href="${assetPath('Personal Branding/VIRNO-FERDINANDO_CV_2026.pdf')}" target="_blank" rel="noopener noreferrer" class="cv-link">CV ↗</a></h2>
                 </div>
 
                 <div class="about-image-wrapper">
                     <div class="about-image">
-                        <img src="Personal Branding/FOTO-BIO.webp" alt="Ferdinando Virno" onerror="this.onerror=null; this.src='Personal Branding/foto_ferd_2024.jpg'">
+                        <img src="${assetPath('Personal Branding/FOTO-BIO.webp')}" alt="Ferdinando Virno" onerror="this.onerror=null; this.src='${assetPath('Personal Branding/foto_ferd_2024.jpg')}'">
                     </div>
                 </div>
 

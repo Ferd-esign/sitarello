@@ -1,4 +1,12 @@
 // Stato globale e helper media
+export const ASSET_BASE = new URL('../', import.meta.url).pathname;
+
+export function assetPath(relPath) {
+    if (!relPath) return '';
+    if (/^(?:https?:)?\/\//i.test(relPath) || relPath.startsWith('data:')) return relPath;
+    if (ASSET_BASE !== '/' && relPath.startsWith(ASSET_BASE)) return relPath;
+    return `${ASSET_BASE}${relPath.replace(/^\/+/, '')}`;
+}
 
 export const state = {
     progettiData: [],
@@ -49,7 +57,7 @@ export function getProjectMedia(project, struttura) {
                 if (isMatch) {
                     matchedFiles.push({
                         name: fileName,
-                        path: `Progetti/Tesi/${fileName}`,
+                        path: assetPath(`Progetti/Tesi/${fileName}`),
                         type: isMediaTypeVideo(fileName) ? 'video' : 'image'
                     });
                 }
@@ -70,7 +78,7 @@ export function getProjectMedia(project, struttura) {
         const physicalFolder = folderMatch.CartellaFisica || folderMatch.Cartella;
         return folderMatch.File.map(fileName => ({
             name: fileName,
-            path: `Progetti/${physicalFolder}/${fileName}`,
+            path: assetPath(`Progetti/${physicalFolder}/${fileName}`),
             type: isMediaTypeVideo(fileName) ? 'video' : 'image'
         }));
     }
@@ -84,7 +92,7 @@ export function getProjectMedia(project, struttura) {
             if (fileNameLower.includes(cartellaLower)) {
                 matchedFiles.push({
                     name: fileName,
-                    path: `Progetti/${physicalFolder}/${fileName}`,
+                    path: assetPath(`Progetti/${physicalFolder}/${fileName}`),
                     type: isMediaTypeVideo(fileName) ? 'video' : 'image'
                 });
             }
@@ -119,7 +127,7 @@ export function getPlaygroundMedia(project, struttura) {
     if (folderMatch) {
         return folderMatch.File.map(fileName => ({
             name: fileName,
-            path: `Playground/${folderMatch.Cartella}/${fileName}`,
+            path: assetPath(`Playground/${folderMatch.Cartella}/${fileName}`),
             type: isMediaTypeVideo(fileName) ? 'video' : 'image'
         }));
     }
@@ -130,13 +138,13 @@ export function getPlaygroundMedia(project, struttura) {
 // Caricamento asincrono iniziale dei dati JSON
 export async function loadAppData() {
     const [progettiRes, strutturaRes, bioRes, playgroundRes, playgroundStrutturaRes, manifestiRes, manifestiStrutturaRes] = await Promise.all([
-        fetch('Progetti/progetti-data.json'),
-        fetch('Progetti/portfolio-struttura.json'),
-        fetch('Personal Branding/BIO-ABOUT-US.json'),
-        fetch('Playground/playground-data.json').catch(() => ({ json: async () => [] })),
-        fetch('Playground/struttura-playground.json').catch(() => ({ json: async () => [] })),
-        fetch('Manifesti/manifesti-data.json').catch(() => ({ json: async () => [] })),
-        fetch('Manifesti/struttura-manifesti.json').catch(() => ({ json: async () => [] }))
+        fetch(assetPath('Progetti/progetti-data.json')),
+        fetch(assetPath('Progetti/portfolio-struttura.json')),
+        fetch(assetPath('Personal Branding/BIO-ABOUT-US.json')),
+        fetch(assetPath('Playground/playground-data.json')).catch(() => ({ json: async () => [] })),
+        fetch(assetPath('Playground/struttura-playground.json')).catch(() => ({ json: async () => [] })),
+        fetch(assetPath('Manifesti/manifesti-data.json')).catch(() => ({ json: async () => [] })),
+        fetch(assetPath('Manifesti/struttura-manifesti.json')).catch(() => ({ json: async () => [] }))
     ]);
 
     state.progettiData = await progettiRes.json();
@@ -160,7 +168,7 @@ export async function loadAppData() {
                     titolo: formattedTitle,
                     titoloEvocativo: "Esperimento di codice",
                     descrizione: `Progetto sperimentale della sezione Playground: ${formattedTitle}.`,
-                    url: `Playground/${folder}/index.html`,
+                    url: assetPath(`Playground/${folder}/index.html`),
                     metadati: {
                         progetto: ["Interactive", "Creative Coding"],
                         anno: new Date().getFullYear()

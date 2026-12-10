@@ -4,14 +4,15 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT_DIR = path.join(__dirname, '..');
-const PROGETTI_DATA_PATH = path.join(ROOT_DIR, 'Progetti', 'progetti-data.json');
-const PLAYGROUND_DATA_PATH = path.join(ROOT_DIR, 'Playground', 'playground-data.json');
-const MANIFESTI_DATA_PATH = path.join(ROOT_DIR, 'Manifesti', 'manifesti-data.json');
-const BIO_DATA_PATH = path.join(ROOT_DIR, 'Personal Branding', 'BIO-ABOUT-US.json');
-const PROGETTI_DIR = path.join(ROOT_DIR, 'Progetti');
-const PLAYGROUND_DIR = path.join(ROOT_DIR, 'Playground');
-const MANIFESTI_DIR = path.join(ROOT_DIR, 'Manifesti');
-const BRANDING_DIR = path.join(ROOT_DIR, 'Personal Branding');
+const FERD_DIR = path.join(ROOT_DIR, 'ferd');
+const PROGETTI_DATA_PATH = path.join(FERD_DIR, 'Progetti', 'progetti-data.json');
+const PLAYGROUND_DATA_PATH = path.join(FERD_DIR, 'Playground', 'playground-data.json');
+const MANIFESTI_DATA_PATH = path.join(FERD_DIR, 'Manifesti', 'manifesti-data.json');
+const BIO_DATA_PATH = path.join(FERD_DIR, 'Personal Branding', 'BIO-ABOUT-US.json');
+const PROGETTI_DIR = path.join(FERD_DIR, 'Progetti');
+const PLAYGROUND_DIR = path.join(FERD_DIR, 'Playground');
+const MANIFESTI_DIR = path.join(FERD_DIR, 'Manifesti');
+const BRANDING_DIR = path.join(FERD_DIR, 'Personal Branding');
 
 let errorCount = 0;
 let warnCount = 0;

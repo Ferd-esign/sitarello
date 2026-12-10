@@ -677,7 +677,28 @@ export default {
       return handleResourcesRequest(request, env);
     }
     if (env && env.ASSETS) {
-      return env.ASSETS.fetch(request);
+      // Sito Sintesi: servito direttamente da /sintesi/*
+      if (url.pathname === '/sintesi' || url.pathname.startsWith('/sintesi/')) {
+        return env.ASSETS.fetch(request);
+      }
+
+      // Sito Ferd: servito dalla sottocartella /ferd/* mantenendo le URL pulite alla root
+      const ferdUrl = new URL(request.url);
+      const cleanFerdPath = url.pathname.replace(/^\/ferd(?=\/|$)/, '') || '/';
+      ferdUrl.pathname = `/ferd${cleanFerdPath === '/' ? '/index.html' : cleanFerdPath}`;
+      const assetRes = await env.ASSETS.fetch(new Request(ferdUrl.toString(), request));
+      if (assetRes.status !== 404) {
+        return assetRes;
+      }
+
+      // SPA fallback per route Ferd senza estensione
+      const lastSegment = url.pathname.split('/').pop() || '';
+      if (!lastSegment.includes('.')) {
+        const spaUrl = new URL(request.url);
+        spaUrl.pathname = '/ferd/index.html';
+        return env.ASSETS.fetch(new Request(spaUrl.toString(), request));
+      }
+      return assetRes;
     }
     return new Response('Not Found', { status: 404 });
   }

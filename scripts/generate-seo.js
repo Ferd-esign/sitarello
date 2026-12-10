@@ -7,8 +7,9 @@ function generateSitemap() {
     console.log("Generazione Sitemap in corso...");
 
     // Carica dati
-    const progettiPath = path.join(__dirname, '..', 'Progetti', 'progetti-data.json');
-    const playgroundPath = path.join(__dirname, '..', 'Playground', 'playground-data.json');
+    const ferdDir = path.join(__dirname, '..', 'ferd');
+    const progettiPath = path.join(ferdDir, 'Progetti', 'progetti-data.json');
+    const playgroundPath = path.join(ferdDir, 'Playground', 'playground-data.json');
 
     let progetti = [];
     let playground = [];
@@ -70,15 +71,15 @@ function generateSitemap() {
 
     sitemapContent += `</urlset>`;
 
-    fs.writeFileSync(path.join(__dirname, '..', 'public', 'sitemap.xml'), sitemapContent, 'utf-8');
-    console.log("sitemap.xml generato con successo in public/!");
+    fs.writeFileSync(path.join(__dirname, '..', 'ferd', 'sitemap.xml'), sitemapContent, 'utf-8');
+    console.log("sitemap.xml generato con successo in ferd/!");
 }
 
 function generateRobots() {
     console.log("Generazione Robots in corso...");
     const robotsContent = `User-agent: *\nAllow: /\nDisallow: /Playground/CONVERTOTORE/\nDisallow: /convertotore\n\nSitemap: ${BASE_URL}/sitemap.xml\n`;
-    fs.writeFileSync(path.join(__dirname, '..', 'public', 'robots.txt'), robotsContent, 'utf-8');
-    console.log("robots.txt generato con successo in public/!");
+    fs.writeFileSync(path.join(__dirname, '..', 'ferd', 'robots.txt'), robotsContent, 'utf-8');
+    console.log("robots.txt generato con successo in ferd/!");
 }
 
 generateSitemap();

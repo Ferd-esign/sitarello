@@ -6,9 +6,9 @@ description: >-
   and component patterns on all future portfolio work.
 ---
 
-# Design System — Ferdinando Virno Portfolio (`/`)
+# Design System — Ferdinando Virno Portfolio (`ferd/`, served at `/`)
 
-**Domain**: `https://ferdinandovirno.it` | **Source**: `style.css`
+**Domain**: `https://ferdinandovirno.it` | **Source**: `ferd/style.css`
 
 ## 1. Color Palette (CSS Custom Properties)
 ```css

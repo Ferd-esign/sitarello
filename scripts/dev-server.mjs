@@ -50,13 +50,20 @@ function readBody(req, maxBytes = 64 * 1024) {
   });
 }
 
+const FERD_DIR = path.join(ROOT_DIR, 'ferd');
+const SINTESI_DIR = path.join(ROOT_DIR, 'sintesi');
+
 async function resolveStaticFile(urlPath) {
   const decoded = decodeURIComponent(urlPath.split('?')[0]);
-  const cleanRel = decoded.replace(/^\/+/, '');
-  let targetPath = path.resolve(ROOT_DIR, cleanRel);
+  const isSintesi = decoded === '/sintesi' || decoded.startsWith('/sintesi/');
+  const baseDir = isSintesi ? SINTESI_DIR : FERD_DIR;
+  const relPath = isSintesi
+    ? decoded.replace(/^\/sintesi\/?/, '')
+    : decoded.replace(/^\/ferd(?:\/|$)/, '').replace(/^\/+/, '');
+  let targetPath = path.resolve(baseDir, relPath);
 
   // Protezione contro path traversal
-  if (!targetPath.startsWith(ROOT_DIR)) {
+  if (!targetPath.startsWith(baseDir)) {
     return null;
   }
 
@@ -69,9 +76,9 @@ async function resolveStaticFile(urlPath) {
     }
     return targetPath;
   } catch {
-    // SPA fallback solo per routes del sito Ferd (non /api o file con estensione)
-    if (!decoded.startsWith('/api/') && !decoded.startsWith('/sintesi/') && !path.extname(decoded)) {
-      return path.join(ROOT_DIR, 'index.html');
+    // SPA fallback solo per routes del sito Ferd (non /api, /sintesi o file con estensione)
+    if (!decoded.startsWith('/api/') && !isSintesi && !path.extname(decoded)) {
+      return path.join(FERD_DIR, 'index.html');
     }
     return null;
   }

@@ -1,6 +1,13 @@
-import { state, getProjectMedia, getPlaygroundMedia, getCoverMedia } from './state.js';
+import { state, getProjectMedia, getPlaygroundMedia, getCoverMedia, ASSET_BASE } from './state.js';
 
 const BASE_URL = 'https://ferdinandovirno.it';
+
+function toAbsoluteSeoUrl(assetRelOrAbs) {
+    const clean = assetRelOrAbs.startsWith(ASSET_BASE)
+        ? assetRelOrAbs.slice(ASSET_BASE.length)
+        : assetRelOrAbs.replace(/^\/+/, '');
+    return `${BASE_URL}/${clean.replace(/ /g, '%20')}`;
+}
 
 export const SEOManager = {
     update(page, data = null) {
@@ -9,7 +16,10 @@ export const SEOManager = {
         let keywords = 'Ferdinando Virno, Portfolio, Design Sistemico, Design per la Comunità, Comunicazione Visiva';
         let ogImage = `${BASE_URL}/Personal%20Branding/FOTO-BIO.webp`;
 
-        const cleanPath = window.location.pathname === '/' ? '/' : window.location.pathname.replace(/\/+$/, '');
+        const strippedPath = ASSET_BASE !== '/' && window.location.pathname.startsWith(ASSET_BASE.replace(/\/+$/, ''))
+            ? (window.location.pathname.slice(ASSET_BASE.replace(/\/+$/, '').length) || '/')
+            : window.location.pathname;
+        const cleanPath = strippedPath === '/' ? '/' : strippedPath.replace(/\/+$/, '');
         const url = `${BASE_URL}${cleanPath}`;
 
         const bioText = state.bioData && state.bioData.bio ? state.bioData.bio : description;
@@ -38,7 +48,7 @@ export const SEOManager = {
             const media = getProjectMedia(data, state.portfolioStruttura);
             const cover = getCoverMedia(media);
             if (cover && cover.type === 'image') {
-                ogImage = `${BASE_URL}/${cover.path.replace(/ /g, '%20')}`;
+                ogImage = toAbsoluteSeoUrl(cover.path);
             }
 
             schema = {
@@ -63,7 +73,7 @@ export const SEOManager = {
             const media = getPlaygroundMedia(data, state.playgroundStruttura);
             const cover = getCoverMedia(media);
             if (cover && cover.type === 'image') {
-                ogImage = `${BASE_URL}/${cover.path.replace(/ /g, '%20')}`;
+                ogImage = toAbsoluteSeoUrl(cover.path);
             }
 
             schema = {

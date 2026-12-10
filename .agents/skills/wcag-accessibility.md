@@ -3,7 +3,7 @@ name: wcag-accessibility
 description: >-
   Mandatory WCAG 2.1 Level AA accessibility rules, contrast thresholds, keyboard
   navigation standards, and pre-commit checks enforced across both Ferdinando Virno
-  Portfolio (/) and Sintesi (/sintesi/).
+  Portfolio (ferd/) and Sintesi (sintesi/).
 ---
 
 # WCAG 2.1 Level AA Guardrails (Ferd & Sintesi)

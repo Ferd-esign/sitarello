@@ -1,4 +1,4 @@
-import { state, getPlaygroundMedia, getCoverMedia } from '../state.js';
+import { state, getPlaygroundMedia, getCoverMedia, assetPath } from '../state.js';
 import { setActiveNav, scrollToTop } from '../router.js';
 import { renderArchivio } from './archivio.js';
 
@@ -39,7 +39,7 @@ export function renderProgettoPlayground(id) {
     document.body.classList.add('hide-footer');
     setActiveNav('archivio');
 
-    const projectUrl = p.url || `Playground/${p.cartella}/index.html`;
+    const projectUrl = assetPath(p.url || `Playground/${p.cartella}/index.html`);
 
     const tagsHtml = (p.metadati && p.metadati.progetto)
         ? p.metadati.progetto.map(t => `<span class="pg-modal-tag">${t}</span>`).join('')

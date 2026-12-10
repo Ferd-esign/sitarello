@@ -18,5 +18,10 @@
 
 [[redirects]]
   from = "/*"
-  to = "/index.html"
+  to = "/ferd/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/*"
+  to = "/ferd/index.html"
   status = 200

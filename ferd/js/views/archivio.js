@@ -1,4 +1,4 @@
-import { state, getProjectMedia, getPlaygroundMedia, getCoverMedia } from '../state.js';
+import { state, getProjectMedia, getPlaygroundMedia, getCoverMedia, assetPath } from '../state.js';
 import { initScrollReveal } from '../interactions/reveal.js';
 import { initTiltEffect } from '../interactions/tilt.js';
 import { setActiveNav, scrollToTop } from '../router.js';
@@ -133,7 +133,7 @@ export function renderArchivio(initialSection = null) {
             let mediaPreviewHtml = `<div class="manifesto-card-placeholder">—</div>`;
 
             if (firstMedia) {
-                const mediaPath = `Manifesti/${m.cartella}/${firstMedia.file}`;
+                const mediaPath = assetPath(`Manifesti/${m.cartella}/${firstMedia.file}`);
                 if (firstMedia.type === 'video') {
                     mediaPreviewHtml = `
                         <video src="${mediaPath}" 
@@ -327,7 +327,7 @@ function renderActiveModalMedia(manifesto, versionIdx) {
         return;
     }
 
-    const path = `Manifesti/${manifesto.cartella}/${currentMedia.file}`;
+    const path = assetPath(`Manifesti/${manifesto.cartella}/${currentMedia.file}`);
     if (currentMedia.type === 'video') {
         mediaSlot.innerHTML = `
             <video src="${path}" 
@@ -360,7 +360,7 @@ function renderModalVersionsBar(manifesto, activeIdx) {
     bar.style.display = 'flex';
     let html = '';
     mediaList.forEach((item, idx) => {
-        const path = `Manifesti/${manifesto.cartella}/${item.file}`;
+        const path = assetPath(`Manifesti/${manifesto.cartella}/${item.file}`);
         const isActive = idx === activeIdx;
         let thumbContent = '';
 

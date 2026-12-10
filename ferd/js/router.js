@@ -1,4 +1,12 @@
-import { state } from './state.js';
+import { state, ASSET_BASE } from './state.js';
+
+const BASE_PREFIX = ASSET_BASE.replace(/\/+$/, '');
+
+function withBase(path) {
+    const rel = path.startsWith('/') ? path : '/' + path;
+    if (!BASE_PREFIX) return rel;
+    return rel === '/' ? `${BASE_PREFIX}/` : `${BASE_PREFIX}${rel}`;
+}
 import { SEOManager } from './seo.js';
 import { renderEsplora } from './views/esplora.js';
 import { renderArchivio } from './views/archivio.js';
@@ -31,7 +39,7 @@ export function scrollToTop() {
 }
 
 export function navigateTo(path, replace = false) {
-    const targetUrl = path.startsWith('/') ? path : '/' + path;
+    const targetUrl = withBase(path);
     if (replace) {
         window.history.replaceState(null, '', targetUrl);
     } else if (window.location.pathname + window.location.search + window.location.hash !== targetUrl) {
@@ -47,6 +55,11 @@ export function handleRoute() {
     togglePlaygroundModal(false);
 
     let pathname = window.location.pathname;
+    if (BASE_PREFIX && pathname.startsWith(BASE_PREFIX)) {
+        pathname = pathname.slice(BASE_PREFIX.length) || '/';
+    }
+    pathname = pathname.replace(/\/index\.html$/i, '/');
+
     const hash = window.location.hash;
     const archivioSections = ['progetti', 'manifesti', 'playground'];
     const cleanHash = hash ? hash.replace(/^#\/?/, '').toLowerCase() : '';
@@ -54,7 +67,7 @@ export function handleRoute() {
     if (hash && hash.length > 1 && !archivioSections.includes(cleanHash)) {
         if (cleanHash) {
             pathname = '/' + cleanHash;
-            window.history.replaceState(null, '', pathname);
+            window.history.replaceState(null, '', withBase(pathname));
         }
     }
 
@@ -82,7 +95,7 @@ export function handleRoute() {
     }
 
     if (cleanPath === 'playground') {
-        window.history.replaceState(null, '', '/archivio#playground');
+        window.history.replaceState(null, '', withBase('/archivio#playground'));
         renderArchivio('playground');
         SEOManager.update('archivio');
         return;
@@ -120,7 +133,7 @@ export function handleRoute() {
     // Fallback a Esplora
     renderEsplora();
     SEOManager.update('esplora');
-    window.history.replaceState(null, '', '/');
+    window.history.replaceState(null, '', withBase('/'));
 }
 
 export function initRouter() {
