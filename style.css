@@ -20,6 +20,7 @@
     --black: #000000;
     --blue: #3273bf;
     --gold: #ffc400;
+    --gold-text: #8c6b00; /* WCAG AA 4.98:1 su sfondo bianco */
     --bg-color: #ffffff;
 }
 
@@ -87,12 +88,12 @@ nav a {
 }
 
 nav a:hover {
-    color: var(--gold);
+    color: var(--gold-text);
 }
 
 nav a.active,
 nav a.active:hover {
-    color: var(--gold);
+    color: var(--gold-text);
     font-weight: 900;
 }
 
@@ -116,9 +117,9 @@ nav a.active:hover {
     justify-content: center;
     gap: 8px;
     padding: 6px 14px !important;
-    border: 1px solid #009eb8;
+    border: 1px solid #007d92;
     border-radius: 0;
-    background-color: #009eb8;
+    background-color: #007d92;
     color: #ffffff !important;
     font-weight: 600;
     transform: rotate(-2.5deg);
@@ -352,7 +353,9 @@ body:has(.hero) .project-grid {
         overflow: hidden !important;
     }
 
+    body.page-esplora .project-card h2,
     body.page-esplora .project-card h3,
+    body:has(.hero) .project-card h2,
     body:has(.hero) .project-card h3 {
         font-size: clamp(14px, 4vw, 16px) !important;
         line-height: 1.2 !important;
@@ -402,6 +405,7 @@ body:has(.hero) .project-grid {
     object-fit: cover;
 }
 
+.project-card h2,
 .project-card h3 {
     font-size: 24px;
     font-weight: 600;
@@ -409,6 +413,7 @@ body:has(.hero) .project-grid {
     transition: color 0.3s;
 }
 
+.project-card:hover h2,
 .project-card:hover h3 {
     color: var(--blue);
 }
@@ -521,6 +526,7 @@ body:has(.hero) .project-grid {
     min-width: 70px;
 }
 
+.about-cv-link h2,
 .about-cv-link h3 {
     margin: 0;
     font-size: 15px;
@@ -795,7 +801,7 @@ body:has(.hero) .project-grid {
 }
 
 .footer-socials a:hover {
-    color: var(--gold);
+    color: var(--gold-text);
 }
 
 /* ── MOBILE: nasconde completamente il footer ── */
@@ -1233,13 +1239,13 @@ body:has(.hero) .project-grid {
     }
 
     .drawer-socials a:hover {
-        color: var(--gold);
+        color: var(--gold-text);
         transform: translateY(-1px);
     }
 
     .mobile-nav a.active,
     .mobile-nav a.active:hover {
-        color: var(--gold);
+        color: var(--gold-text);
         font-weight: 700;
     }
 }
@@ -2686,4 +2692,40 @@ body.playground-fullscreen-mode #app-content {
 .home-scroll-trigger.trigger-active .home-trigger-arrow {
     transform: translateY(2px);
     color: var(--blue);
+}
+
+/* ============================================================
+   WCAG 2.1 AA — ACCESSIBILITÀ, FOCUS & REDUCED MOTION
+   ============================================================ */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    z-index: 9999;
+    padding: 10px 16px;
+    background-color: var(--black);
+    color: var(--bg-color);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.skip-link:focus {
+    left: 12px;
+}
+
+:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }

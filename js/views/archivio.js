@@ -52,7 +52,7 @@ export function renderArchivio(initialSection = null) {
     // 4. Generazione HTML Intestazione e Switcher Sezioni (Progetti, Manifesti, Playground)
     let html = `
         <div class="archivio-header reveal">
-            <h2 class="archivio-title">Archivio</h2>
+            <h1 class="archivio-title">Archivio</h1>
             <div class="archivio-section-tabs" role="tablist" aria-label="Sezioni Archivio">
                 <button id="tab-btn-progetti" 
                         class="archivio-tab-btn ${currentSection === 'progetti' ? 'active' : ''}" 
@@ -99,12 +99,12 @@ export function renderArchivio(initialSection = null) {
         }
 
         html += `
-            <div class="archivio-card reveal" onclick="navigateTo('/${p.id}')" role="button" tabindex="0" aria-label="Apri progetto ${p.titolo}">
+            <div class="archivio-card reveal" onclick="navigateTo('/${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();navigateTo('/${p.id}')}" role="button" tabindex="0" aria-label="Apri progetto ${p.titolo}">
                 <div class="archivio-card-cover">
                     ${coverHtml}
                 </div>
                 <div class="archivio-card-info">
-                    <h3 class="archivio-card-title">${p.titolo}</h3>
+                    <h2 class="archivio-card-title">${p.titolo}</h2>
                 </div>
             </div>
         `;
@@ -154,6 +154,7 @@ export function renderArchivio(initialSection = null) {
             html += `
                 <div class="manifesto-card reveal" 
                      onclick="openManifestoModal('${m.id}')" 
+                     onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openManifestoModal('${m.id}')}"
                      role="button" 
                      tabindex="0" 
                      aria-label="Ingrandisci manifesto: ${m.titolo}">
@@ -188,12 +189,12 @@ export function renderArchivio(initialSection = null) {
         }
 
         html += `
-            <div class="archivio-card reveal" onclick="navigateTo('/${p.id}')" role="button" tabindex="0" aria-label="Apri esperimento ${p.titolo}">
+            <div class="archivio-card reveal" onclick="navigateTo('/${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();navigateTo('/${p.id}')}" role="button" tabindex="0" aria-label="Apri esperimento ${p.titolo}">
                 <div class="archivio-card-cover">
                     ${coverHtml}
                 </div>
                 <div class="archivio-card-info">
-                    <h3 class="archivio-card-title">${p.titolo}</h3>
+                    <h2 class="archivio-card-title">${p.titolo}</h2>
                 </div>
             </div>
         `;

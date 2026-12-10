@@ -57,11 +57,11 @@ export function renderEsplora() {
         }
 
         html += `
-            <div class="project-card reveal" onclick="navigateTo('/${p.id}')">
+            <div class="project-card reveal" onclick="navigateTo('/${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();navigateTo('/${p.id}')}" role="button" tabindex="0" aria-label="Apri progetto ${p.titolo}">
                 <div class="cover-container">
                     ${coverHtml}
                 </div>
-                <h3>${p.titolo}</h3>
+                <h2>${p.titolo}</h2>
             </div>
         `;
     });

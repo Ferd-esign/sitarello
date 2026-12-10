@@ -1,34 +1,44 @@
 import { state, getProjectMedia, getPlaygroundMedia, getCoverMedia } from './state.js';
 
+const BASE_URL = 'https://ferdinandovirno.it';
+
 export const SEOManager = {
     update(page, data = null) {
-        let title = 'Ferdinando Virno - Portfolio';
-        let description = 'Portfolio di Ferdinando Virno, designer per la comunità e comunicatore visivo.';
-        let keywords = 'Ferdinando Virno, Portfolio, Design, Comunicazione Visiva';
-        let ogImage = 'https://ferd.esign/Personal%20Branding/FOTO-BIO.webp';
-        let url = window.location.href;
+        let title = 'Ferdinando Virno — Portfolio | Design Sistemico e Comunicazione Visiva';
+        let description = 'Portfolio di Ferdinando Virno, designer sistemico per la comunità e comunicatore visivo.';
+        let keywords = 'Ferdinando Virno, Portfolio, Design Sistemico, Design per la Comunità, Comunicazione Visiva';
+        let ogImage = `${BASE_URL}/Personal%20Branding/FOTO-BIO.webp`;
 
-        // Estrazione base dalla bio
+        const cleanPath = window.location.pathname === '/' ? '/' : window.location.pathname.replace(/\/+$/, '');
+        const url = `${BASE_URL}${cleanPath}`;
+
         const bioText = state.bioData && state.bioData.bio ? state.bioData.bio : description;
 
         let schema = {
             "@context": "https://schema.org",
             "@type": "Person",
             "name": "Ferdinando Virno",
-            "url": "https://ferd.esign/",
-            "jobTitle": "Designer per la Comunità",
-            "description": bioText
+            "url": `${BASE_URL}/`,
+            "jobTitle": "Designer Sistemico e Comunicatore Visivo",
+            "description": bioText,
+            "image": ogImage,
+            "sameAs": [
+                "https://www.linkedin.com/in/ferdinando-virno-62528b218/",
+                "https://www.instagram.com/ferd.esign/"
+            ]
         };
 
-        if (page === 'progetto' && data) {
-            title = `${data.titolo} - Ferdinando Virno`;
+        if ((page === 'progetto' || page === 'archivio_progetto') && data) {
+            title = page === 'archivio_progetto'
+                ? `${data.titolo} — Archivio | Ferdinando Virno`
+                : `${data.titolo} — Ferdinando Virno`;
             description = data.descrizione || description;
             keywords = data.metadati && data.metadati.progetto ? data.metadati.progetto.join(', ') : keywords;
 
             const media = getProjectMedia(data, state.portfolioStruttura);
             const cover = getCoverMedia(media);
             if (cover && cover.type === 'image') {
-                ogImage = `https://ferd.esign/${cover.path.replace(/ /g, '%20')}`;
+                ogImage = `${BASE_URL}/${cover.path.replace(/ /g, '%20')}`;
             }
 
             schema = {
@@ -37,44 +47,23 @@ export const SEOManager = {
                 "name": data.titolo,
                 "author": {
                     "@type": "Person",
-                    "name": "Ferdinando Virno"
+                    "name": "Ferdinando Virno",
+                    "url": `${BASE_URL}/`
                 },
                 "description": description,
-                "url": url,
-                "datePublished": (data.metadati && data.metadati.anno ? data.metadati.anno : "").toString()
-            };
-        } else if (page === 'archivio_progetto' && data) {
-            title = `${data.titolo} - Archivio - Ferdinando Virno`;
-            description = data.descrizione || description;
-            keywords = data.metadati && data.metadati.progetto ? data.metadati.progetto.join(', ') : keywords;
-
-            const media = getProjectMedia(data, state.portfolioStruttura);
-            const cover = getCoverMedia(media);
-            if (cover && cover.type === 'image') {
-                ogImage = `https://ferd.esign/${cover.path.replace(/ /g, '%20')}`;
-            }
-
-            schema = {
-                "@context": "https://schema.org",
-                "@type": "CreativeWork",
-                "name": data.titolo,
-                "author": {
-                    "@type": "Person",
-                    "name": "Ferdinando Virno"
-                },
-                "description": description,
+                "image": ogImage,
                 "url": url,
                 "datePublished": (data.metadati && data.metadati.anno ? data.metadati.anno : "").toString()
             };
         } else if (page === 'playground_progetto' && data) {
-            title = `${data.titolo} - Playground - Ferdinando Virno`;
+            title = `${data.titolo} — Playground | Ferdinando Virno`;
             description = data.descrizione || description;
             keywords = data.metadati && data.metadati.progetto ? data.metadati.progetto.join(', ') : keywords;
 
             const media = getPlaygroundMedia(data, state.playgroundStruttura);
             const cover = getCoverMedia(media);
             if (cover && cover.type === 'image') {
-                ogImage = `https://ferd.esign/${cover.path.replace(/ /g, '%20')}`;
+                ogImage = `${BASE_URL}/${cover.path.replace(/ /g, '%20')}`;
             }
 
             schema = {
@@ -83,39 +72,41 @@ export const SEOManager = {
                 "name": data.titolo,
                 "author": {
                     "@type": "Person",
-                    "name": "Ferdinando Virno"
+                    "name": "Ferdinando Virno",
+                    "url": `${BASE_URL}/`
                 },
                 "description": description,
+                "image": ogImage,
                 "url": url,
                 "datePublished": (data.metadati && data.metadati.anno ? data.metadati.anno : "").toString()
             };
         } else if (page === 'playground') {
-            title = 'Playground - Ferdinando Virno';
+            title = 'Playground — Ferdinando Virno';
+            description = 'Esperimenti visivi, creative coding e prototipi interattivi di Ferdinando Virno.';
         } else if (page === 'archivio') {
-            title = 'Archivio - Ferdinando Virno';
+            title = 'Archivio — Ferdinando Virno';
+            description = 'Archivio completo di progetti, manifesti e sperimentazioni Playground di Ferdinando Virno.';
         } else if (page === 'contatti' || page === 'about') {
-            title = 'About - Ferdinando Virno';
-            description = 'Biografia, percorso e approccio di Ferdinando Virno, designer per la comunità e comunicatore visivo.';
+            title = 'About — Ferdinando Virno';
+            description = 'Biografia, percorso e approccio di Ferdinando Virno, designer sistemico per la comunità e comunicatore visivo.';
         }
 
         document.title = title;
-        const metaDesc = document.querySelector('meta[name="description"]');
-        if (metaDesc) metaDesc.content = description;
 
-        const metaKeywords = document.querySelector('meta[name="keywords"]');
-        if (metaKeywords) metaKeywords.content = keywords;
+        const setMeta = (selector, value) => {
+            const el = document.querySelector(selector);
+            if (el) el.content = value;
+        };
 
-        const ogTitle = document.querySelector('meta[property="og:title"]');
-        if (ogTitle) ogTitle.content = title;
-
-        const ogDesc = document.querySelector('meta[property="og:description"]');
-        if (ogDesc) ogDesc.content = description;
-
-        const ogImg = document.querySelector('meta[property="og:image"]');
-        if (ogImg) ogImg.content = ogImage;
-
-        const ogUrl = document.querySelector('meta[property="og:url"]');
-        if (ogUrl) ogUrl.content = url;
+        setMeta('meta[name="description"]', description);
+        setMeta('meta[name="keywords"]', keywords);
+        setMeta('meta[property="og:title"]', title);
+        setMeta('meta[property="og:description"]', description);
+        setMeta('meta[property="og:image"]', ogImage);
+        setMeta('meta[property="og:url"]', url);
+        setMeta('meta[name="twitter:title"]', title);
+        setMeta('meta[name="twitter:description"]', description);
+        setMeta('meta[name="twitter:image"]', ogImage);
 
         const canonical = document.querySelector('link[rel="canonical"]');
         if (canonical) canonical.href = url;

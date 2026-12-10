@@ -22,14 +22,13 @@ function generateSitemap() {
 
     const today = new Date().toISOString().split('T')[0];
 
-    // Url statici
+    // Url statici (isolati: Ferdinando Virno Portfolio)
     let urls = [
         { loc: `${BASE_URL}/`, priority: '1.0' },
         { loc: `${BASE_URL}/archivio`, priority: '0.8' },
         { loc: `${BASE_URL}/playground`, priority: '0.8' },
         { loc: `${BASE_URL}/about`, priority: '0.8' },
-        { loc: `${BASE_URL}/contatti`, priority: '0.8' },
-        { loc: `${BASE_URL}/sintesi/`, priority: '0.9' }
+        { loc: `${BASE_URL}/contatti`, priority: '0.8' }
     ];
 
     // Progetti principali
@@ -48,8 +47,10 @@ function generateSitemap() {
         }
     });
 
-    // Progetti Playground
+    // Progetti Playground (esclude progetti scollegati come convertotore)
+    const excludedPlaygroundIds = new Set(['convertotore']);
     playground.forEach(p => {
+        if (excludedPlaygroundIds.has((p.id || '').toLowerCase())) return;
         urls.push({
             loc: `${BASE_URL}/${p.id}`,
             priority: '0.8'
@@ -75,7 +76,7 @@ function generateSitemap() {
 
 function generateRobots() {
     console.log("Generazione Robots in corso...");
-    const robotsContent = `User-agent: *\nAllow: /\n\nSitemap: ${BASE_URL}/sitemap.xml\nSitemap: ${BASE_URL}/sintesi/sitemap.xml\n`;
+    const robotsContent = `User-agent: *\nAllow: /\nDisallow: /Playground/CONVERTOTORE/\nDisallow: /convertotore\n\nSitemap: ${BASE_URL}/sitemap.xml\n`;
     fs.writeFileSync(path.join(__dirname, '..', 'public', 'robots.txt'), robotsContent, 'utf-8');
     console.log("robots.txt generato con successo in public/!");
 }

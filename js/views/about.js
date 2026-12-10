@@ -7,7 +7,7 @@ export function renderAbout() {
     if (!appContent) return;
 
     appContent.innerHTML = `
-        <main class="about-page">
+        <div class="about-page">
             <!-- Hero Section - Large Bio Heading -->
             <section class="hero-about">
                 <div class="hero-text-wrapper">
@@ -20,7 +20,7 @@ export function renderAbout() {
             <!-- Main Content Row: CV + Image + Bio Details -->
             <section class="about-content-row">
                 <div class="about-cv-link">
-                    <h3><a href="Personal Branding/VIRNO-FERDINANDO_CV_2026.pdf" target="_blank" rel="noopener noreferrer" class="cv-link">CV ↗</a></h3>
+                    <h2><a href="Personal Branding/VIRNO-FERDINANDO_CV_2026.pdf" target="_blank" rel="noopener noreferrer" class="cv-link">CV ↗</a></h2>
                 </div>
 
                 <div class="about-image-wrapper">
@@ -41,7 +41,7 @@ export function renderAbout() {
                     <div class="experience-columns">
                         <!-- Esperienza -->
                         <div class="detail-block">
-                            <h3 class="detail-title">Esperienza:</h3>
+                            <h2 class="detail-title">Esperienza:</h2>
                             <div class="experience-list">
                                 <div class="experience-item">
                                     <p class="experience-agency">Freelance Designer</p>
@@ -60,7 +60,7 @@ export function renderAbout() {
 
                         <!-- Attività & Workshop -->
                         <div class="detail-block">
-                            <h3 class="detail-title">Attività & Workshop:</h3>
+                            <h2 class="detail-title">Attività & Workshop:</h2>
                             <div class="experience-list">
                                 <div class="experience-item">
                                     <p class="experience-agency"><a href="https://www.isiaroma.it/" target="_blank" rel="noopener noreferrer" class="experience-link">Unexpected Rome</a></p>
@@ -80,7 +80,7 @@ export function renderAbout() {
 
                     <!-- Formazione -->
                     <div class="detail-block">
-                        <h3 class="detail-title">Formazione:</h3>
+                        <h2 class="detail-title">Formazione:</h2>
                         <div class="experience-list">
                             <div class="experience-item">
                                 <p class="experience-agency">ISIA Roma Design</p>
@@ -105,7 +105,7 @@ export function renderAbout() {
 
             <!-- Spacer after content -->
             <div class="about-spacer"></div>
-        </main>
+        </div>
     `;
     scrollToTop();
 }

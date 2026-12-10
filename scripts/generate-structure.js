@@ -111,8 +111,8 @@ function buildStructure() {
     fs.writeFileSync(progettiOutputFile, JSON.stringify(progettiStructure, null, 2), 'utf-8');
     console.log(`✅ [Progetti] Mappatura salvata in: Progetti/portfolio-struttura.json (${progettiStructure.length} cartelle)`);
 
-    // 2. Scansione Playground
-    const playgroundStructure = scanFolderStructure(playgroundDir);
+    // 2. Scansione Playground (esclude CONVERTOTORE scollegato)
+    const playgroundStructure = scanFolderStructure(playgroundDir, ['CONVERTOTORE']);
     fs.writeFileSync(playgroundOutputFile, JSON.stringify(playgroundStructure, null, 2), 'utf-8');
     console.log(`✅ [Playground] Mappatura salvata in: Playground/struttura-playground.json (${playgroundStructure.length} cartelle)`);
 

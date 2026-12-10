@@ -4,21 +4,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ferdinando Virno - Portfolio</title>
+    <title>Ferdinando Virno — Portfolio | Design Sistemico e Comunicazione Visiva</title>
     <!-- SEO Meta Tags -->
-    <meta name="description" content="Portfolio di Ferdinando Virno, designer per la comunità e comunicatore visivo.">
-    <meta name="keywords" content="Ferdinando Virno, Portfolio, Design, Comunicazione Visiva">
+    <meta name="description" content="Portfolio di Ferdinando Virno, designer sistemico per la comunità e comunicatore visivo. Progetti editoriali, identità visive, manifesti e sperimentazione interattiva.">
+    <meta name="keywords" content="Ferdinando Virno, Portfolio, Design Sistemico, Design per la Comunità, Comunicazione Visiva, Graphic Design">
+    <meta name="author" content="Ferdinando Virno">
+    <meta name="robots" content="index, follow, max-image-preview:large">
     <!-- Open Graph / Social -->
-    <meta property="og:title" content="Ferdinando Virno - Portfolio">
+    <meta property="og:site_name" content="Ferdinando Virno">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:title" content="Ferdinando Virno — Portfolio | Design Sistemico e Comunicazione Visiva">
     <meta property="og:description"
-        content="Portfolio di Ferdinando Virno, designer per la comunità e comunicatore visivo.">
-    <meta property="og:image" content="">
-    <meta property="og:url" content="">
+        content="Portfolio di Ferdinando Virno, designer sistemico per la comunità e comunicatore visivo.">
+    <meta property="og:image" content="https://ferdinandovirno.it/Personal%20Branding/FOTO-BIO.webp">
+    <meta property="og:url" content="https://ferdinandovirno.it/">
     <meta property="og:type" content="website">
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ferdinando Virno — Portfolio | Design Sistemico e Comunicazione Visiva">
+    <meta name="twitter:description" content="Portfolio di Ferdinando Virno, designer sistemico per la comunità e comunicatore visivo.">
+    <meta name="twitter:image" content="https://ferdinandovirno.it/Personal%20Branding/FOTO-BIO.webp">
     <!-- Canonical -->
-    <link rel="canonical" href="https://ferd.esign/">
+    <link rel="canonical" href="https://ferdinandovirno.it/">
 
     <!-- DM Sans Variable Font (@font-face in style.css) -->
     <link rel="stylesheet" href="style.css">
@@ -32,21 +39,36 @@
     <link rel="icon" type="image/x-icon" href="favicon/favicon-ferd.ico">
 
     <!-- JSON-LD Structured Data Container -->
-    <script type="application/ld+json" id="schema-ld"></script>
+    <script type="application/ld+json" id="schema-ld">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Ferdinando Virno",
+      "url": "https://ferdinandovirno.it/",
+      "jobTitle": "Designer Sistemico e Comunicatore Visivo",
+      "description": "Portfolio di Ferdinando Virno, designer sistemico per la comunità e comunicatore visivo.",
+      "image": "https://ferdinandovirno.it/Personal%20Branding/FOTO-BIO.webp",
+      "sameAs": [
+        "https://www.linkedin.com/in/ferdinando-virno-62528b218/",
+        "https://www.instagram.com/ferd.esign/"
+      ]
+    }
+    </script>
 </head>
 
 <body>
+    <a href="#app-content" class="skip-link">Salta al contenuto principale</a>
     <header id="main-header">
         <div class="logo-pictogram">
-            <a href="/">
-                <img src="Personal Branding/pittogramma-ferd.png" alt="FV" class="pictogram"
+            <a href="/" aria-label="Ferdinando Virno — Torna alla Home">
+                <img src="Personal Branding/pittogramma-ferd.png" alt="Pittogramma Ferdinando Virno" class="pictogram"
                     onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
                 <div style="display:none; font-weight:700; font-size:24px; color:var(--black);">FV</div>
             </a>
         </div>
 
         <!-- Menu Desktop (senza ESPLORA) -->
-        <nav id="main-nav" class="desktop-nav">
+        <nav id="main-nav" class="desktop-nav" aria-label="Navigazione principale">
             <a href="/archivio" class="nav-link" data-target="archivio">ARCHIVIO</a>
             <a href="/about" class="nav-link" data-target="about">ABOUT</a>
             <span class="nav-divider" aria-hidden="true"></span>
@@ -59,14 +81,14 @@
         </nav>
 
         <!-- Pulsante Menu visibile solo su Mobile -->
-        <button id="mobile-menu-btn" class="mobile-menu-btn">MENU</button>
+        <button id="mobile-menu-btn" type="button" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Apri menu di navigazione">MENU</button>
     </header>
 
     <!-- Pannello Laterale Mobile (Drawer) -->
-    <div id="mobile-drawer-overlay" class="drawer-overlay"></div>
-    <aside id="mobile-drawer" class="mobile-drawer">
-        <button id="drawer-close-btn" class="drawer-close-btn">CLOSE</button>
-        <nav class="mobile-nav">
+    <div id="mobile-drawer-overlay" class="drawer-overlay" aria-hidden="true"></div>
+    <aside id="mobile-drawer" class="mobile-drawer" aria-label="Menu di navigazione" aria-hidden="true">
+        <button id="drawer-close-btn" type="button" class="drawer-close-btn" aria-label="Chiudi menu di navigazione">CLOSE</button>
+        <nav class="mobile-nav" aria-label="Navigazione mobile">
             <a href="/archivio" class="nav-link" data-target="archivio">Archivio</a>
             <a href="/about" class="nav-link" data-target="about">About</a>
             <div class="mobile-nav-divider" aria-hidden="true"></div>
