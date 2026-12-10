@@ -44,7 +44,7 @@ description: >-
 
 ## 5. DO / DO NOT Guardrails
 - **DO** use `DM Sans` exclusively and keep sharp `0px` corners on structural UI elements.
-- **DO** use `--blue` for primary links and `--gold-text` (`#8c6b00`) for active/hover text on white.
+- **DO** use `--blue` (`#3273bf`) and `#1d4f8c` for header/mobile nav links (`Archivio`, `About`) active and hover states (no gold on nav items).
 - **DO** keep SPA views rendered inside `#app-content` (never add nested `<main>` tags).
 - **DO NOT** import external CSS/JS frameworks or Google Fonts CDNs.
 - **DO NOT** use raw `--gold` (`#ffc400`) as text color on white backgrounds.

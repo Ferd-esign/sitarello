@@ -88,12 +88,12 @@ nav a {
 }
 
 nav a:hover {
-    color: var(--gold-text);
+    color: #1d4f8c;
 }
 
 nav a.active,
 nav a.active:hover {
-    color: var(--gold-text);
+    color: var(--blue);
     font-weight: 900;
 }
 
@@ -1123,7 +1123,7 @@ body:has(.hero) .project-grid {
     }
 
     .mobile-nav a:hover {
-        color: var(--gold);
+        color: #1d4f8c;
         transform: translateY(-1px);
     }
 
@@ -1246,7 +1246,7 @@ body:has(.hero) .project-grid {
 
     .mobile-nav a.active,
     .mobile-nav a.active:hover {
-        color: var(--gold-text);
+        color: var(--blue);
         font-weight: 700;
     }
 }
