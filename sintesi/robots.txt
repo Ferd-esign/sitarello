@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sintesi.it/sitemap.xml
+Sitemap: https://ferdinandovirno.it/sintesi/sitemap.xml

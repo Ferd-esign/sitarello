@@ -2,13 +2,13 @@
 name: design-system-sintesi
 description: >-
   As-is Design System specification for Sintesi Editorial Platform (/sintesi/,
-  standalone domain https://sintesi.it). Enforce these exact CSS tokens,
+  https://ferdinandovirno.it/sintesi/). Enforce these exact CSS tokens,
   typography, editorial grid, and component patterns on all future Sintesi work.
 ---
 
 # Design System — Sintesi (`/sintesi/`)
 
-**Standalone Target Domain**: `https://sintesi.it` | **Source**: `sintesi/css/style.css`
+**Canonical URL**: `https://ferdinandovirno.it/sintesi/` | **Source**: `sintesi/css/style.css`
 
 ## 1. Color Palette (CSS Custom Properties)
 ```css
@@ -56,9 +56,9 @@ description: >-
 - Full `prefers-reduced-motion: reduce` support on marquee and transitions.
 
 ## 5. DO / DO NOT Guardrails
-- **DO** preserve Sintesi's complete brand/SEO independence from `ferdinandovirno.it`.
+- **DO** preserve Sintesi's complete brand/SEO entity separation from Ferdinando Virno's personal portfolio.
 - **DO** use `--color-primary-text` / `--color-accent-text` for small text on white backgrounds.
 - **DO** keep `.article-excerpt` plain regular (weight `400`, no italic/bold overrides).
 - **DO** run `sintesi-copywriter` (`audit_highlights.py`) whenever adding or editing body copy.
 - **DO NOT** introduce rounded pill buttons, soft shadows, or Ferd's `DM Sans` / `#3273bf` palette.
-- **DO NOT** reference `ferdinandovirno.it` in Sintesi canonicals, OG tags, sitemaps, or JSON-LD `@id`s.
+- **DO NOT** mix Ferdinando Virno's personal portfolio JSON-LD/microdata into Sintesi's `#team` cards or `Organization` members.

@@ -685,9 +685,26 @@ export default {
       // Sito Ferd: servito dalla sottocartella /ferd/* mantenendo le URL pulite alla root
       const ferdUrl = new URL(request.url);
       const cleanFerdPath = url.pathname.replace(/^\/ferd(?=\/|$)/, '') || '/';
-      ferdUrl.pathname = `/ferd${cleanFerdPath === '/' ? '/index.html' : cleanFerdPath}`;
+      ferdUrl.pathname = cleanFerdPath === '/' ? '/ferd/' : `/ferd${cleanFerdPath}`;
       const assetRes = await env.ASSETS.fetch(new Request(ferdUrl.toString(), request));
       if (assetRes.status !== 404) {
+        // Riscrive eventuali redirect interni (/ferd/...) verso la URL pubblica per evitare loop
+        if (assetRes.status >= 300 && assetRes.status < 400) {
+          const loc = assetRes.headers.get('Location');
+          if (loc) {
+            try {
+              const locUrl = new URL(loc, request.url);
+              if (locUrl.origin === url.origin && locUrl.pathname.startsWith('/ferd/')) {
+                locUrl.pathname = locUrl.pathname.replace(/^\/ferd/, '') || '/';
+                if (locUrl.pathname !== url.pathname) {
+                  const headers = new Headers(assetRes.headers);
+                  headers.set('Location', locUrl.pathname + locUrl.search);
+                  return new Response(assetRes.body, { status: assetRes.status, headers });
+                }
+              }
+            } catch { /* ignore */ }
+          }
+        }
         return assetRes;
       }
 
@@ -695,7 +712,7 @@ export default {
       const lastSegment = url.pathname.split('/').pop() || '';
       if (!lastSegment.includes('.')) {
         const spaUrl = new URL(request.url);
-        spaUrl.pathname = '/ferd/index.html';
+        spaUrl.pathname = '/ferd/';
         return env.ASSETS.fetch(new Request(spaUrl.toString(), request));
       }
       return assetRes;

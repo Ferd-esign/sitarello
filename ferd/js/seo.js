@@ -27,11 +27,27 @@ export const SEOManager = {
         let schema = {
             "@context": "https://schema.org",
             "@type": "Person",
+            "@id": `${BASE_URL}/#person`,
             "name": "Ferdinando Virno",
             "url": `${BASE_URL}/`,
             "jobTitle": "Designer Sistemico e Comunicatore Visivo",
             "description": bioText,
             "image": ogImage,
+            "birthPlace": {
+                "@type": "Place",
+                "name": "Salerno, Campania, Italia"
+            },
+            "homeLocation": {
+                "@type": "Place",
+                "name": "Roma, Lazio, Italia"
+            },
+            "knowsAbout": [
+                "Design Sistemico",
+                "Comunicazione Visiva",
+                "Design per la Comunità",
+                "Branding",
+                "Editoria"
+            ],
             "sameAs": [
                 "https://www.linkedin.com/in/ferdinando-virno-62528b218/",
                 "https://www.instagram.com/ferd.esign/"

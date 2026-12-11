@@ -3,41 +3,25 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://sintesi.it/</loc>
-    <xhtml:link rel="alternate" hreflang="it-IT" href="https://sintesi.it/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://sintesi.it/" />
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://ferdinandovirno.it/sintesi/</loc>
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://ferdinandovirno.it/sintesi/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ferdinandovirno.it/sintesi/" />
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://sintesi.it/assets/branding/sintesi-og-cover.jpg</image:loc>
+      <image:loc>https://ferdinandovirno.it/sintesi/assets/branding/sintesi-og-cover.jpg</image:loc>
       <image:title>Sintesi — Lo spazio per nuovi immaginari</image:title>
       <image:caption>Progetto editoriale indipendente dedicato alla cultura del progetto, alla grafica militante e al design a impatto sociale.</image:caption>
     </image:image>
-    <image:image>
-      <image:loc>https://sintesi.it/assets/team/FERDINANDO-VIRNO.jpg</image:loc>
-      <image:title>Ferdinando Virno — Founder di Sintesi</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://sintesi.it/assets/team/MARCELO-ESPOSITO.jpg</image:loc>
-      <image:title>Marcelo Esposito — Redazione Sintesi</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://sintesi.it/assets/team/TORE-BOCCIA.jpg</image:loc>
-      <image:title>Tore Boccia — Redazione Sintesi</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://sintesi.it/assets/team/SIMONE-MASCIA.jpg</image:loc>
-      <image:title>Simone Mascia — Redazione Sintesi</image:title>
-    </image:image>
   </url>
   <url>
-    <loc>https://sintesi.it/intrecci-narrativi.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://ferdinandovirno.it/sintesi/intrecci-narrativi.html</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://sintesi.it/assets/archivio/intrecci-narrativi/NLM-1.webp</image:loc>
+      <image:loc>https://ferdinandovirno.it/sintesi/assets/archivio/intrecci-narrativi/NLM-1.webp</image:loc>
       <image:title>Intrecci Narrativi a Maratea — Nuova Libbaneria Mediterranea</image:title>
     </image:image>
   </url>
