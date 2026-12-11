@@ -11,8 +11,8 @@ function toAbsoluteSeoUrl(assetRelOrAbs) {
 
 export const SEOManager = {
     update(page, data = null) {
-        let title = 'Ferdinando Virno — Portfolio | Design Sistemico e Comunicazione Visiva';
-        let description = 'Portfolio di Ferdinando Virno, designer sistemico per la comunità e comunicatore visivo.';
+        let title = 'Ferdinando Virno — Design Sistemico e Comunicazione Visiva | Portfolio';
+        let description = 'Portfolio di Ferdinando Virno, designer sistemico e comunicatore visivo con base a Roma. Progetti di design per la comunità, branding ed editoria.';
         let keywords = 'Ferdinando Virno, Portfolio, Design Sistemico, Design per la Comunità, Comunicazione Visiva';
         let ogImage = `${BASE_URL}/Personal%20Branding/FOTO-BIO.webp`;
 
